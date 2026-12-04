@@ -33,7 +33,7 @@ import {
   readDraftBody, saveAnonymousDraft, saveOrganizerDraft, getOwnDraftPublic, createFromDraft, checkClaim, claimWithToken, linkDraftToAuthToken,
 } from "./drafts";
 import { sha256Hex } from "./crypto";
-import { upsertListings, archiveListingOrphans, publishListings, resolveListingLookups, bulkCreateListings } from "./listings";
+import { upsertListings, archiveListingOrphans, publishListings, stripListingMails, resolveListingLookups, bulkCreateListings } from "./listings";
 import { createDrafts, testSend, sendNow, mailServers, blacklistEmails } from "./outreach";
 
 /** Only the public simulator embed on pjrny.com may POST /api/drafts cross-origin. */
@@ -352,6 +352,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
     /** Claimable-listing importer (src/listings.ts): idempotent, always created via admin token. */
     if (method === "POST" && pathname === "/api/admin/listings/upsert") return json(await upsertListings(env, req, await body(req)));
     if (method === "POST" && pathname === "/api/admin/listings/publish") return json(await publishListings(env, req, await body(req)));
+    if (method === "POST" && pathname === "/api/admin/listings/strip-mails") return json(await stripListingMails(env, req, await body(req)));
     if (method === "POST" && pathname === "/api/admin/listings/resolve") return json(await resolveListingLookups(env, req, await body(req)));
     if (method === "POST" && pathname === "/api/admin/listings/bulk-create") return json(await bulkCreateListings(env, req, await body(req)));
     if (method === "POST" && pathname === "/api/admin/listings/archive-orphans") return json(await archiveListingOrphans(env, req, await body(req)));

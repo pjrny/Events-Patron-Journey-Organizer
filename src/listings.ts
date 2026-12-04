@@ -278,7 +278,7 @@ export async function bulkCreateListings(env: Env, req: Request, b: { records?: 
         subtitle: `Unclaimed listing${l.city ? ` · ${l.city}${l.state ? ", " + l.state : ""}` : ""}`.slice(0, 200),
         description: listingDescription(l), tag_ids: [[6, 0, l.tag_ids]], note: privateNote(l), website_published: !!b.publish,
         event_ticket_ids: [[0, 0, { name: "Free Registration", description: "Free RSVP — shows the organizer there is demand.", price: 0, seats_limited: false, seats_max: 0, product_id: productId }]],
-        organizer_id: 1, user_id: 2, lang: "en_US",
+        organizer_id: 1, user_id: 2, lang: "en_US", event_mail_ids: [[5, 0, 0]],
       };
       if (l.venue_id) v.address_id = l.venue_id;
       if (l.thumb_id) v.cover_properties = JSON.stringify({ "background-image": `url('/web/image/${l.thumb_id}/pj-listing-${l.thumb_key}.png')`, "background_color_class": "o_cc o_cc5", "background_color_style": "", "opacity": "0", "resize_class": "o_record_has_cover o_half_screen_height", "text_align_class": "" });
@@ -289,4 +289,16 @@ export async function bulkCreateListings(env: Env, req: Request, b: { records?: 
     await audit(env, { action: "listing.bulk_created", detail: { n: ids.length, first: ids[0], published: !!b.publish }, ip: clientIp(req) });
   }
   return { ok: true, results };
+}
+
+/** Remove auto-email schedulers from listing events (no reminders for unconfirmed dates). Idempotent. */
+export async function stripListingMails(env: Env, req: Request, b: { event_ids?: number[] }) {
+  const ids = (b.event_ids ?? []).map(Number).filter((n) => Number.isInteger(n) && n > 23);
+  if (!ids.length || ids.length > 200) throw new HttpError(400, "event_ids[] (1-200, ids > 23)", "invalid_input");
+  const o = odoo(env);
+  const ev = await o.call<any[]>("event.event", "search_read", { domain: [["id", "in", ids], ["note", "ilike", "PJ-LISTING-ID="]], fields: ["id"], context: { active_test: false } });
+  const mails = ev.length ? await o.call<any[]>("event.mail", "search_read", { domain: [["event_id", "in", ev.map((e) => e.id)]], fields: ["id"] }) : [];
+  if (mails.length) await o.call("event.mail", "unlink", { ids: mails.map((m) => m.id) });
+  await audit(env, { action: "listing.mails_stripped", detail: { events: ev.length, mails: mails.length }, ip: clientIp(req) });
+  return { ok: true, events: ev.length, mails_removed: mails.length };
 }
