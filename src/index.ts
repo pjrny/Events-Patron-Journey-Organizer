@@ -33,6 +33,7 @@ import {
   readDraftBody, saveAnonymousDraft, saveOrganizerDraft, getOwnDraftPublic, createFromDraft, checkClaim, claimWithToken, linkDraftToAuthToken,
 } from "./drafts";
 import { sha256Hex } from "./crypto";
+import { upsertListings, archiveListingOrphans, publishListings, resolveListingLookups, bulkCreateListings } from "./listings";
 import { createDrafts, testSend, sendNow, mailServers } from "./outreach";
 
 /** Only the public simulator embed on pjrny.com may POST /api/drafts cross-origin. */
@@ -43,7 +44,7 @@ function draftCors(req: Request): Record<string, string> {
   return { "access-control-allow-origin": origin, vary: "Origin", "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "content-type", "access-control-max-age": "600" };
 }
 
-const VERSION = "0.7.0-outreach";
+const VERSION = "0.7.1-listings-bulk";
 
 /** Talent + date-effects APIs may be called from tools embedded on pjrny.com (no cookies cross-origin). */
 function toolCors(req: Request): Record<string, string> {
@@ -346,6 +347,13 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
     if (method === "POST" && pathname === "/api/admin/outreach/test-send") return json(await testSend(env, req, await body(req)));
     if (method === "GET" && pathname === "/api/admin/outreach/mail-servers") return json(await mailServers(env));
     if (method === "POST" && pathname === "/api/admin/outreach/send") return json(await sendNow(env, req, await body(req)));
+
+    /** Claimable-listing importer (src/listings.ts): idempotent, always created via admin token. */
+    if (method === "POST" && pathname === "/api/admin/listings/upsert") return json(await upsertListings(env, req, await body(req)));
+    if (method === "POST" && pathname === "/api/admin/listings/publish") return json(await publishListings(env, req, await body(req)));
+    if (method === "POST" && pathname === "/api/admin/listings/resolve") return json(await resolveListingLookups(env, req, await body(req)));
+    if (method === "POST" && pathname === "/api/admin/listings/bulk-create") return json(await bulkCreateListings(env, req, await body(req)));
+    if (method === "POST" && pathname === "/api/admin/listings/archive-orphans") return json(await archiveListingOrphans(env, req, await body(req)));
 
     /** Create/refresh an organizer, link its Odoo contact, optionally set a PIN (body.pin or body.pin_from_env = "TEST_ORGANIZER_PIN"). */
     if (method === "POST" && pathname === "/api/admin/organizers") {

@@ -350,7 +350,7 @@ async function addTrack(c: Ctx, eventId: number, n: { speaker?: SpeakerInput; tz
 
 async function setImage(c: Ctx, eventId: number, img: { b64: string; mimetype: string; filename: string }) {
   const attId = await create(c.o, "ir.attachment", {
-    name: img.filename, datas: img.b64, mimetype: img.mimetype, public: true, res_model: "event.event", res_id: eventId,
+    name: img.filename, raw: img.b64, mimetype: img.mimetype, public: true, res_model: "event.event", res_id: eventId,
   });
   const ev = await c.o.call<any[]>("event.event", "search_read", { domain: [["id", "=", eventId]], fields: ["cover_properties"], context: { active_test: false } });
   let cover: Record<string, unknown> = {};
