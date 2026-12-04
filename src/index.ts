@@ -33,6 +33,7 @@ import {
   readDraftBody, saveAnonymousDraft, saveOrganizerDraft, getOwnDraftPublic, createFromDraft, checkClaim, claimWithToken, linkDraftToAuthToken,
 } from "./drafts";
 import { sha256Hex } from "./crypto";
+import { createDrafts, testSend, sendNow, mailServers } from "./outreach";
 
 /** Only the public simulator embed on pjrny.com may POST /api/drafts cross-origin. */
 const DRAFT_CORS_ORIGINS = new Set(["https://pjrny.com", "https://www.pjrny.com"]);
@@ -42,7 +43,7 @@ function draftCors(req: Request): Record<string, string> {
   return { "access-control-allow-origin": origin, vary: "Origin", "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "content-type", "access-control-max-age": "600" };
 }
 
-const VERSION = "0.6.0-nav-history-dates";
+const VERSION = "0.7.0-outreach";
 
 /** Talent + date-effects APIs may be called from tools embedded on pjrny.com (no cookies cross-origin). */
 function toolCors(req: Request): Record<string, string> {
@@ -70,7 +71,7 @@ async function body(req: Request): Promise<any> {
 const publicOrganizer = (o: any) => o && { id: o.id, email: o.email, display_name: o.display_name, odoo_partner_id: o.odoo_partner_id, odoo_user_id: o.odoo_user_id, role: o.role, tier: o.tier, active: o.active, pin_set: !!o.pin_hash };
 
 const READONLY_METHODS = new Set(["search_read", "read", "search_count", "fields_get"]);
-const READONLY_MODELS = /^(event\.[a-z.]+|mail\.mail|mail\.message|website|res\.partner|res\.users|res\.country(\.state)?|ir\.attachment)$/;
+const READONLY_MODELS = /^(event\.[a-z.]+|mail\.mail|mail\.message|website|res\.partner|res\.users|res\.country(\.state)?|ir\.attachment|mailing\.[a-z.]+|link\.tracker(\.[a-z]+)?|mail\.blacklist|utm\.[a-z]+)$/;
 
 async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const url = new URL(req.url);
@@ -339,6 +340,12 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
       const { model, method: mth, ...args } = b;
       return json({ ok: true, result: await odoo(env).call(model, mth, args) });
     }
+
+    /** Outreach mailings (drafts / test / send), tightly scoped. See src/outreach.ts. */
+    if (method === "POST" && pathname === "/api/admin/outreach/create-drafts") return json(await createDrafts(env, req, await body(req)));
+    if (method === "POST" && pathname === "/api/admin/outreach/test-send") return json(await testSend(env, req, await body(req)));
+    if (method === "GET" && pathname === "/api/admin/outreach/mail-servers") return json(await mailServers(env));
+    if (method === "POST" && pathname === "/api/admin/outreach/send") return json(await sendNow(env, req, await body(req)));
 
     /** Create/refresh an organizer, link its Odoo contact, optionally set a PIN (body.pin or body.pin_from_env = "TEST_ORGANIZER_PIN"). */
     if (method === "POST" && pathname === "/api/admin/organizers") {
