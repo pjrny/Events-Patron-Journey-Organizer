@@ -34,7 +34,7 @@ import {
 } from "./drafts";
 import { sha256Hex } from "./crypto";
 import { upsertListings, archiveListingOrphans, publishListings, resolveListingLookups, bulkCreateListings } from "./listings";
-import { createDrafts, testSend, sendNow, mailServers } from "./outreach";
+import { createDrafts, testSend, sendNow, mailServers, blacklistEmails } from "./outreach";
 
 /** Only the public simulator embed on pjrny.com may POST /api/drafts cross-origin. */
 const DRAFT_CORS_ORIGINS = new Set(["https://pjrny.com", "https://www.pjrny.com"]);
@@ -345,6 +345,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
     /** Outreach mailings (drafts / test / send), tightly scoped. See src/outreach.ts. */
     if (method === "POST" && pathname === "/api/admin/outreach/create-drafts") return json(await createDrafts(env, req, await body(req)));
     if (method === "POST" && pathname === "/api/admin/outreach/test-send") return json(await testSend(env, req, await body(req)));
+    if (method === "POST" && pathname === "/api/admin/outreach/blacklist") return json(await blacklistEmails(env, req, await body(req)));
     if (method === "GET" && pathname === "/api/admin/outreach/mail-servers") return json(await mailServers(env));
     if (method === "POST" && pathname === "/api/admin/outreach/send") return json(await sendNow(env, req, await body(req)));
 

@@ -3,6 +3,7 @@
 // What this can do, and nothing else:
 //   POST /api/admin/outreach/create-drafts  one mailing.list + contacts + DRAFT mailing.mailing per festival (idempotent)
 //   POST /api/admin/outreach/test-send      Odoo "Send Test" wizard for ONE draft mailing, only to an allow-listed address
+//   POST /api/admin/outreach/blacklist      add addresses (unsubscribe replies, hard bounces) to Odoo mail.blacklist (add-only)
 //   POST /api/admin/outreach/send           action_launch for ONLY the mailing ids passed, after hard safety checks
 //
 // Guard rails (enforced here, not just by convention):
@@ -36,7 +37,8 @@ export interface OutreachMailing {
 
 function bodyChecks(html: string) {
   if (/\{\{|\}\}|t-out=|t-esc=|POSTAL_|CAN-SPAM|LINKEDIN_URL/i.test(html)) throw new HttpError(400, "Body contains an unresolved placeholder or template expression", "invalid_input");
-  if (!/\/unsubscribe_from_list/.test(html)) throw new HttpError(400, "Body must contain an /unsubscribe_from_list link", "invalid_input");
+  // Odoo's generic /unsubscribe_from_list link is NOT substituted on this database (it lands on a login page), so the body must carry the mailto opt-out.
+  if (!/mailto:oscar@pjrny\.com\?subject=unsubscribe/i.test(html)) throw new HttpError(400, "Body must contain a mailto:oscar@pjrny.com?subject=unsubscribe opt-out link", "invalid_input");
   if (html.length > 200_000) throw new HttpError(400, "Body too large", "invalid_input");
 }
 
@@ -180,4 +182,27 @@ export async function mailServers(env: Env) {
   const o = odoo(env);
   const servers = await o.call<any[]>("ir.mail_server", "search_read", { domain: [], fields: ["name", "smtp_host", "smtp_port", "smtp_encryption", "from_filter", "sequence", "active"], context: { active_test: false } });
   return { ok: true, servers };
+}
+
+/** Add-only suppression: unsubscribe replies and hard bounces go on Odoo's mail.blacklist (Odoo then skips them in every mailing). */
+export async function blacklistEmails(env: Env, req: Request, b: any) {
+  const o = odoo(env);
+  const raw: unknown = b?.emails;
+  if (!Array.isArray(raw) || !raw.length || raw.length > 20) throw new HttpError(400, "emails: 1..20 required", "invalid_input");
+  const emails = [...new Set(raw.map((e) => String(e ?? "").trim().toLowerCase()))];
+  for (const e of emails) if (!EMAIL_RE.test(e)) throw new HttpError(400, `Invalid email: ${e}`, "invalid_input");
+  const reason = String(b?.reason ?? "").slice(0, 80);
+  const ex = await o.call<any[]>("mail.blacklist", "search_read", { domain: [["email", "in", emails]], fields: ["email", "active"], context: { active_test: false } });
+  const have = new Map(ex.map((r) => [String(r.email).toLowerCase(), r]));
+  const added: string[] = [], reactivated: string[] = [], already: string[] = [];
+  const toCreate: string[] = [];
+  for (const e of emails) {
+    const r = have.get(e);
+    if (!r) toCreate.push(e);
+    else if (!r.active) { await o.call("mail.blacklist", "write", { ids: [r.id], vals: { active: true } }); reactivated.push(e); }
+    else already.push(e);
+  }
+  if (toCreate.length) { await o.call("mail.blacklist", "create", { vals_list: toCreate.map((email) => ({ email })) }); added.push(...toCreate); }
+  await audit(env, { action: "outreach.blacklisted", odooModel: "mail.blacklist", detail: { added, reactivated, already, reason }, ip: clientIp(req) });
+  return { ok: true, added, reactivated, already };
 }
