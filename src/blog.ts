@@ -1,5 +1,5 @@
 // Consumer blog posts on patronjourney.com (website 1 / company 1) via Odoo blog.blog / blog.post.
-// Admin-only (Bearer ADMIN_TOKEN). Posts are ALWAYS written unpublished here; publishing is not implemented in this route.
+// Admin-only (Bearer ADMIN_TOKEN). Posts are ALWAYS written unpublished by upsertBlogPost. Publishing is a separate, explicit /api/admin/blog/publish step, limited to website 1.
 // pjrny.com (website 2) is deliberately out of scope: the target blog must belong to website 1.
 import type { Env } from "./env";
 import { HttpError, clientIp } from "./http";
@@ -92,4 +92,18 @@ export async function readBlogPost(env: Env, id: number, withContent = false) {
     preview_url: r.website_url ? `https://www.patronjourney.com${r.website_url}` : null,
     note: "Unpublished posts are only visible to logged-in website editors on the preview URL.",
   };
+}
+
+/** Publish or unpublish a post on the website 1 blog only. Does not create or edit content. */
+export async function publishBlogPost(env: Env, req: Request, b: { id?: number; published?: boolean }) {
+  const id = Number(b?.id);
+  if (!Number.isInteger(id) || id <= 0) throw new HttpError(400, "id required", "invalid_input");
+  const published = b.published !== false;
+  const o = odoo(env);
+  const r = (await o.call<any[]>("blog.post", "read", { ids: [id], fields: ["name", "blog_id", "website_id", "is_published"] }))[0];
+  if (!r) throw new HttpError(404, "No such blog.post", "not_found");
+  if (m2o(r.website_id) !== BLOG_WEBSITE_ID) throw new HttpError(400, `post ${id} is not on website ${BLOG_WEBSITE_ID}`, "invalid_input");
+  await o.call("blog.post", "write", { ids: [id], vals: { is_published: published } });
+  await audit(env, { action: published ? "blog.post_published" : "blog.post_unpublished", odooModel: "blog.post", odooId: id, detail: { website_id: BLOG_WEBSITE_ID, published }, ip: clientIp(req) });
+  return { ok: true, ...(await readBlogPost(env, id)) };
 }

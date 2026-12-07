@@ -16,7 +16,7 @@ import { ensureSchema, tableCounts, audit } from "./db";
 import { cachePut, cacheGet, cacheDel } from "./cache";
 import { resolveOdooKey, odoo, OdooError } from "./odoo";
 import { runReadProbe, runWriteProbe } from "./probe";
-import { listBlogs, upsertBlogPost, readBlogPost } from "./blog";
+import { listBlogs, upsertBlogPost, readBlogPost, publishBlogPost } from "./blog";
 import {
   requireOrganizer, authenticate, requestMagicLink, consumeMagicLink, pinLogin, sessionCookie, clearSessionCookie,
   revokeSession, assertSameOriginPost, setOrganizerPin, upsertOrganizer, normalizeEmail, getOrganizerByEmail, issueMagicToken, issueSignupToken, baseUrl, validatePin,
@@ -347,6 +347,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
     if (method === "GET" && pathname === "/api/admin/blog/blogs") return json(await listBlogs(env));
     if (method === "GET" && pathname === "/api/admin/blog/post") return json({ ok: true, ...(await readBlogPost(env, Number(url.searchParams.get("id")), url.searchParams.get("content") === "1")) });
     if (method === "POST" && pathname === "/api/admin/blog/post") return json(await upsertBlogPost(env, req, await body(req)));
+    if (method === "POST" && pathname === "/api/admin/blog/publish") return json(await publishBlogPost(env, req, await body(req)));
 
     /** Outreach mailings (drafts / test / send), tightly scoped. See src/outreach.ts. */
     if (method === "POST" && pathname === "/api/admin/outreach/create-drafts") return json(await createDrafts(env, req, await body(req)));
