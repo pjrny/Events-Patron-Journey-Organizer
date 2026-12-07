@@ -29,9 +29,11 @@ async function tagIds(o: OdooClient, names: string[]): Promise<number[]> {
   return out;
 }
 
-async function uploadCover(o: OdooClient, b64: string, filename: string, mimetype: string): Promise<number> {
+async function uploadCover(o: OdooClient, b64: string, filename: string, mimetype: string, resId?: number): Promise<number> {
   const name = filename.replace(/[^\w.\-]+/g, "-").slice(0, 80);
-  const r = await o.call<number[] | number>("ir.attachment", "create", { vals_list: [{ name, raw: b64.replace(/^data:[^,]+,/, ""), mimetype, public: true, res_model: "blog.post" }] });
+  const vals: Record<string, unknown> = { name, raw: b64.replace(/^data:[^,]+,/, ""), mimetype, public: true, res_model: "blog.post" };
+  if (resId) vals.res_id = resId;
+  const r = await o.call<number[] | number>("ir.attachment", "create", { vals_list: [vals] });
   return Array.isArray(r) ? r[0] : r;
 }
 
@@ -61,8 +63,11 @@ export async function upsertBlogPost(env: Env, req: Request, b: BlogPostInput) {
   if (b.teaser !== undefined) vals.teaser_manual = b.teaser;
   if (b.tags) vals.tag_ids = [[6, 0, await tagIds(o, b.tags)]];
   let cover = b.cover_attachment_id;
-  if (!cover && b.cover_image_base64) cover = await uploadCover(o, b.cover_image_base64, b.cover_filename || "cover.jpg", b.cover_mimetype || "image/jpeg");
-  if (cover) vals.cover_properties = JSON.stringify({ "background-image": `url(/web/image/${cover})`, "background_color_class": "o_cc3", "opacity": "0.4", "resize_class": "o_record_has_cover o_half_screen_height", "text_align_class": "" });
+  if (!cover && b.cover_image_base64) cover = await uploadCover(o, b.cover_image_base64, b.cover_filename || "cover.jpg", b.cover_mimetype || "image/jpeg", b.id);
+  if (cover) {
+    vals.cover_properties = JSON.stringify({ "background-image": `url(/web/image/${cover})`, "background_color_class": "o_cc3 o_cc", "opacity": "0.2", "resize_class": "o_record_has_cover o_half_screen_height", "text_align_class": "" });
+    vals.website_meta_og_img = `/web/image/${cover}`;
+  }
 
   let id = b.id;
   if (id) await o.call("blog.post", "write", { ids: [id], vals });
