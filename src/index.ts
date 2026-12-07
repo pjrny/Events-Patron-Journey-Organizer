@@ -16,6 +16,7 @@ import { ensureSchema, tableCounts, audit } from "./db";
 import { cachePut, cacheGet, cacheDel } from "./cache";
 import { resolveOdooKey, odoo, OdooError } from "./odoo";
 import { runReadProbe, runWriteProbe } from "./probe";
+import { listBlogs, upsertBlogPost, readBlogPost, publishBlogPost } from "./blog";
 import {
   requireOrganizer, authenticate, requestMagicLink, consumeMagicLink, pinLogin, sessionCookie, clearSessionCookie,
   revokeSession, assertSameOriginPost, setOrganizerPin, upsertOrganizer, normalizeEmail, getOrganizerByEmail, issueMagicToken, issueSignupToken, baseUrl, validatePin,
@@ -72,7 +73,7 @@ async function body(req: Request): Promise<any> {
 const publicOrganizer = (o: any) => o && { id: o.id, email: o.email, display_name: o.display_name, odoo_partner_id: o.odoo_partner_id, odoo_user_id: o.odoo_user_id, role: o.role, tier: o.tier, active: o.active, pin_set: !!o.pin_hash };
 
 const READONLY_METHODS = new Set(["search_read", "read", "search_count", "fields_get"]);
-const READONLY_MODELS = /^(event\.[a-z.]+|mail\.mail|mail\.message|website|res\.partner|res\.users|res\.country(\.state)?|ir\.attachment|mailing\.[a-z.]+|link\.tracker(\.[a-z]+)?|mail\.blacklist|utm\.[a-z]+)$/;
+const READONLY_MODELS = /^(event\.[a-z.]+|mail\.mail|mail\.message|website|res\.partner|res\.users|res\.country(\.state)?|ir\.attachment|blog\.[a-z.]+|mailing\.[a-z.]+|link\.tracker(\.[a-z]+)?|mail\.blacklist|utm\.[a-z]+)$/;
 
 async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const url = new URL(req.url);
@@ -341,6 +342,12 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
       const { model, method: mth, ...args } = b;
       return json({ ok: true, result: await odoo(env).call(model, mth, args) });
     }
+
+    /** Consumer blog (patronjourney.com, website 1): list blogs, read a post, create/update an UNPUBLISHED post. See src/blog.ts. */
+    if (method === "GET" && pathname === "/api/admin/blog/blogs") return json(await listBlogs(env));
+    if (method === "GET" && pathname === "/api/admin/blog/post") return json({ ok: true, ...(await readBlogPost(env, Number(url.searchParams.get("id")), url.searchParams.get("content") === "1")) });
+    if (method === "POST" && pathname === "/api/admin/blog/post") return json(await upsertBlogPost(env, req, await body(req)));
+    if (method === "POST" && pathname === "/api/admin/blog/publish") return json(await publishBlogPost(env, req, await body(req)));
 
     /** Outreach mailings (drafts / test / send), tightly scoped. See src/outreach.ts. */
     if (method === "POST" && pathname === "/api/admin/outreach/create-drafts") return json(await createDrafts(env, req, await body(req)));
