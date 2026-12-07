@@ -12,13 +12,41 @@
     return Number.isFinite(n) ? n : fallback;
   }
 
-  function deptBeRate(dept) {
-    const lines = dept.lines || [];
-    if (dept.id === "misc") {
-      // Sheet F58 = SUM(F47:F53) — first 7 lines only
-      return lines.slice(0, 7).reduce((s, l) => s + num(l.be_rate, 0), 0);
+  /**
+   * Per-ticket fee (B/F column) for one line at attendance N.
+   * be_mode "per_N": sheet cell is =C/K1 → recompute as budgeted cost / N.
+   * be_mode "constant" (or missing): hand-typed sheet value (e.g. B9=3, F13=14,
+   * B54=0.03, B80=0.10 — the last two are added into K2 as dollars, as the sheet does).
+   */
+  function lineBeRate(line, N, N0) {
+    if (line.be_mode === "per_N" && N > 0) {
+      let cost;
+      if (line.type === "fixed") {
+        cost = num(line.amount, 0);
+        if (line.scale_with_N && N0) cost *= N / N0;
+      } else if (line.type === "per_ticket") {
+        cost = num(line.rate, 0) * N;
+      } else if (line.type === "hybrid") {
+        const h = line.hybrid || {};
+        cost = num(h.per_ticket_rate, num(line.rate, 0)) * N + num(h.fixed_addend, 0);
+      } else {
+        return num(line.be_rate, 0);
+      }
+      return cost / N;
     }
-    return lines.reduce((s, l) => s + num(l.be_rate, 0), 0);
+    return num(line.be_rate, 0);
+  }
+
+  function deptBeRate(dept, N, N0) {
+    const lines = dept.lines || [];
+    const rate = (l) => (N != null ? lineBeRate(l, N, N0) : num(l.be_rate, 0));
+    if (dept.id === "misc") {
+      // Sheet F58 = SUM(F47:F53) — first 7 sheet lines only (+ any preset adders)
+      return lines
+        .filter((l, i) => l.preset_adder || i < 7)
+        .reduce((s, l) => s + rate(l), 0);
+    }
+    return lines.reduce((s, l) => s + rate(l), 0);
   }
 
   function isCcFeeLine(line) {
@@ -116,17 +144,101 @@
     };
   }
 
-  function computeBreakEvenK2(model) {
+  /**
+   * Simulator preset patch (from js/presets.js resolve()) → effective model.
+   * patch: { dept_mult:{dept:m}, line_mult:{id:m}, line_rate:{id:$/head}, line_per_head:{id:$/head},
+   *          talent_amount:$, adders:[{dept,id,label,per_head}], ancillary_mult:{id:m} }
+   * Empty/absent patch → the Master Budget model object itself (reconcile untouched).
+   */
+  const presetCache = typeof WeakMap !== "undefined" ? new WeakMap() : null;
+  function isEmptyPatch(p) {
+    if (!p) return true;
+    return !(
+      (p.dept_mult && Object.keys(p.dept_mult).length) ||
+      (p.line_mult && Object.keys(p.line_mult).length) ||
+      (p.line_rate && Object.keys(p.line_rate).length) ||
+      (p.line_per_head && Object.keys(p.line_per_head).length) ||
+      (p.adders && p.adders.length) ||
+      p.talent_amount != null
+    );
+  }
+  function applyPreset(model, patch) {
+    if (isEmptyPatch(patch)) return model;
+    if (presetCache) {
+      let byModel = presetCache.get(patch);
+      if (byModel && byModel.model === model) return byModel.eff;
+    }
+    const eff = Object.assign({}, model, {
+      departments: model.departments.map((d) => {
+        const dm = patch.dept_mult && patch.dept_mult[d.id] != null ? num(patch.dept_mult[d.id], 1) : 1;
+        const lines = d.lines.map((l0) => {
+          const l = Object.assign({}, l0, l0.hybrid ? { hybrid: Object.assign({}, l0.hybrid) } : {});
+          if (isCcFeeLine(l) || l.type === "sales_tax" || l.type === "pct_of_revenue") return l;
+          const lm = patch.line_mult && patch.line_mult[l.id] != null ? num(patch.line_mult[l.id], 1) : 1;
+          if (l.type === "fixed") l.amount = num(l.amount, 0) * dm * lm;
+          else if (l.type === "per_ticket") l.rate = num(l.rate, 0) * lm;
+          else if (l.type === "hybrid") {
+            l.hybrid.per_ticket_rate = num(l.hybrid.per_ticket_rate, num(l.rate, 0)) * lm;
+            l.hybrid.fixed_addend = num(l.hybrid.fixed_addend, 0) * lm;
+          }
+          if (patch.line_rate && patch.line_rate[l.id] != null) {
+            const v = num(patch.line_rate[l.id], 0);
+            if (l.type === "hybrid") l.hybrid.per_ticket_rate = v;
+            else if (l.type === "per_ticket") l.rate = v;
+            if (l.be_mode !== "per_N") l.be_rate = v; // sheet B6 is the input feeding C6
+          }
+          if (patch.line_per_head && patch.line_per_head[l.id] != null) {
+            l.type = "per_ticket";
+            l.rate = num(patch.line_per_head[l.id], 0);
+            l.amount = null;
+            l.be_mode = "per_N";
+          }
+          if (patch.talent_amount != null && d.id === "talent" && l.cell === "C48") {
+            l.type = "fixed";
+            l.amount = num(patch.talent_amount, 0);
+          }
+          return l;
+        });
+        (patch.adders || [])
+          .filter((a) => a.dept === d.id)
+          .forEach((a) => {
+            lines.push({
+              id: a.id,
+              label: a.label,
+              cell: "preset",
+              type: "per_ticket",
+              rate: num(a.per_head, 0),
+              be_mode: "per_N",
+              be_rate: num(a.per_head, 0),
+              preset_adder: true,
+            });
+          });
+        return Object.assign({}, d, { lines });
+      }),
+    });
+    if (presetCache) presetCache.set(patch, { model, eff });
+    return eff;
+  }
+
+  /**
+   * K2 break-even ticket at attendance N (sheet K2 = F34+F44+F58+B81+B75+B58+B49+B17).
+   * Per-ticket cells that are =C/K1 in the sheet fall as N rises; constants stay.
+   * N omitted → N0 (baseline).
+   */
+  function computeBreakEvenK2(model, N) {
+    const N0 = num(model.baseline && model.baseline.N0, 7888);
+    const n = num(N, N0);
     const depts = Object.fromEntries(model.departments.map((d) => [d.id, d]));
+    const r = (id) => deptBeRate(depts[id], n, N0);
     const be = {
-      B17: deptBeRate(depts.site),
-      B49: deptBeRate(depts.production) + deptBeRate(depts.talent),
-      B58: deptBeRate(depts.ticketing),
-      B75: deptBeRate(depts.staff),
-      B81: deptBeRate(depts.annual_ops),
-      F34: deptBeRate(depts.marketing),
-      F44: deptBeRate(depts.pre_production),
-      F58: deptBeRate(depts.misc),
+      B17: r("site"),
+      B49: r("production") + r("talent"),
+      B58: r("ticketing"),
+      B75: r("staff"),
+      B81: r("annual_ops"),
+      F34: r("marketing"),
+      F44: r("pre_production"),
+      F58: r("misc"),
     };
     const K2 =
       be.B17 + be.B49 + be.B58 + be.B75 + be.B81 + be.F34 + be.F44 + be.F58;
@@ -142,6 +254,8 @@
    */
   function compute(model, options) {
     options = options || {};
+    const presetPatch = options.preset || null;
+    model = applyPreset(model, presetPatch);
     const N0 = num(model.baseline.N0, 7888);
     const d = model.defaults;
     const N = num(options.N, N0);
@@ -170,7 +284,7 @@
     const R = rev.R;
     const warnings = rev.warnings.slice();
 
-    const { K2, be } = computeBreakEvenK2(model);
+    const { K2, be } = computeBreakEvenK2(model, N);
 
     const depts = Object.fromEntries(model.departments.map((dep) => [dep.id, dep]));
     const ctx = { revenue: R, k2: K2, ccFeeRate, N0 };
@@ -200,18 +314,25 @@
     // --- Wizard modifiers AFTER base ---
     const wiz = options.wizard || {};
 
+    // Known (contracted) artist fees from a lineup preset are not scaled by focus toggles
+    const talentKnown = presetPatch && presetPatch.talent_known != null
+      ? Math.min(talent, Math.max(0, num(presetPatch.talent_known, 0)))
+      : 0;
+    let talentOpen = talent - talentKnown;
+
     // Music focus: yes talent×1.5; no talent×0.5; omit = no change
     if (wiz.musicFocus === true || wiz.musicFocus === "yes") {
-      talent *= 1.5;
+      talentOpen *= 1.5;
     } else if (wiz.musicFocus === false || wiz.musicFocus === "no") {
-      talent *= 0.5;
+      talentOpen *= 0.5;
     }
 
     // Experience focus: production×2, talent×0.25
     if (wiz.experienceFocus === true || wiz.experienceFocus === "yes") {
       production *= 2;
-      talent *= 0.25;
+      talentOpen *= 0.25;
     }
+    talent = talentKnown + talentOpen;
 
     // Camping on: site + annual_ops ×1.10
     if (wiz.camping === true || wiz.camping === "on" || wiz.camping === "yes") {
@@ -295,6 +416,11 @@
         N: N,
         enabled: true,
         qtyOverrides: rfidOpts.qtyOverrides || {},
+        show_days: rfidOpts.show_days,
+        active_days: rfidOpts.active_days,
+        travelers: rfidOpts.travelers,
+        locals: rfidOpts.locals,
+        orders: rfidOpts.orders,
       });
     } else if (rfidEnabled) {
       // Fallback if addon script missing — still zero so we don't invent
@@ -406,10 +532,12 @@
       let amount;
       if (Object.prototype.hasOwnProperty.call(ancOverrides, a.id)) {
         amount = num(ancOverrides[a.id], a.amount);
-      } else if (ancScale) {
-        amount = num(a.amount, 0) * (N / N0);
       } else {
-        amount = num(a.amount, 0);
+        const am =
+          presetPatch && presetPatch.ancillary_mult && presetPatch.ancillary_mult[a.id] != null
+            ? num(presetPatch.ancillary_mult[a.id], 1)
+            : 1;
+        amount = num(a.amount, 0) * am * (ancScale ? N / N0 : 1);
       }
       return { id: a.id, label: a.label, cell: a.cell, amount };
     });
@@ -587,7 +715,9 @@
     ticketRevenueK22,
     computeBreakEvenK2,
     lineCost,
+    lineBeRate,
     deptBeRate,
+    applyPreset,
     TOL,
   };
 })(typeof window !== "undefined" ? window : global);

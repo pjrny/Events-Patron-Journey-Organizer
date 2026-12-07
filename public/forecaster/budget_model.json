@@ -48,7 +48,7 @@
       "F44",
       "F58"
     ],
-    "notes": "Sum of department per-ticket fee rollups (B/F), not C/N"
+    "notes": "Sum of department per-ticket fee rollups (B/F). Lines with be_mode=per_N use the sheet formula =C/K1 and recompute at each N; be_mode=constant are hand-typed sheet values (e.g. B9=3, F13=14) and stay fixed. F58 sums F47:F53 only (sheet quirk kept)."
   },
   "total_opex_G3": {
     "formula_sheet": "SUM(C17+C49+C58+C75+C81+G58+G44+G34)",
@@ -87,7 +87,10 @@
           "be_rate": 10.0,
           "scale_with_N": true,
           "fixed_marked": false,
-          "notes": "C6=(K1*B6)+(65*275); per-ticket venue fee + fixed component"
+          "notes": "C6=(K1*B6)+(65*275); per-ticket venue fee + fixed component",
+          "be_cell": "B6",
+          "be_formula": "10.0",
+          "be_mode": "constant"
         },
         {
           "id": "electrical_work",
@@ -100,7 +103,10 @@
           "be_rate": 0.1267748479,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B7",
+          "be_formula": "=C7/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "insurance",
@@ -113,7 +119,10 @@
           "be_rate": 1.267748479,
           "scale_with_N": false,
           "fixed_marked": false,
-          "notes": "Fixed budgeted amount (Fixed? column empty; treated as fixed literal)"
+          "notes": "Fixed budgeted amount (Fixed? column empty; treated as fixed literal)",
+          "be_cell": "B8",
+          "be_formula": "=C8/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "portapotties_ga",
@@ -126,7 +135,10 @@
           "be_rate": 3.0,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B9",
+          "be_formula": "3.0",
+          "be_mode": "constant"
         },
         {
           "id": "generators",
@@ -139,7 +151,10 @@
           "be_rate": 0.1521298174,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B10",
+          "be_formula": "=C10/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "festival_tents_vendors_and_production",
@@ -152,7 +167,10 @@
           "be_rate": 0.6338742394,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B11",
+          "be_formula": "=C11/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "vendor_signage_other_banners",
@@ -165,7 +183,10 @@
           "be_rate": 0.1267748479,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B12",
+          "be_formula": "=C12/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "shower_trailer_vip",
@@ -178,7 +199,10 @@
           "be_rate": 0.0,
           "scale_with_N": false,
           "fixed_marked": false,
-          "notes": "Fixed budgeted amount (Fixed? column empty; treated as fixed literal)"
+          "notes": "Fixed budgeted amount (Fixed? column empty; treated as fixed literal)",
+          "be_cell": "B13",
+          "be_formula": "0.0",
+          "be_mode": "constant"
         },
         {
           "id": "bathroom_trailer_vip",
@@ -191,7 +215,10 @@
           "be_rate": 0.0,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B14",
+          "be_formula": "0.0",
+          "be_mode": "constant"
         },
         {
           "id": "bikerack_barricade",
@@ -204,7 +231,10 @@
           "be_rate": 0.2535496957,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B15",
+          "be_formula": "=C15/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "fencing",
@@ -217,7 +247,10 @@
           "be_rate": 0.7099391481,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B16",
+          "be_formula": "=C16/K1",
+          "be_mode": "per_N"
         }
       ]
     },
@@ -240,7 +273,10 @@
           "be_rate": 3.0,
           "scale_with_N": false,
           "fixed_marked": false,
-          "notes": "Fixed budgeted amount (Fixed? column empty; treated as fixed literal)"
+          "notes": "Fixed budgeted amount (Fixed? column empty; treated as fixed literal)",
+          "be_cell": "B20",
+          "be_formula": "3.0",
+          "be_mode": "constant"
         },
         {
           "id": "stage_facade_design_materials_stage_2",
@@ -253,7 +289,10 @@
           "be_rate": 4.0,
           "scale_with_N": false,
           "fixed_marked": false,
-          "notes": "Fixed budgeted amount (Fixed? column empty; treated as fixed literal)"
+          "notes": "Fixed budgeted amount (Fixed? column empty; treated as fixed literal)",
+          "be_cell": "B21",
+          "be_formula": "4.0",
+          "be_mode": "constant"
         },
         {
           "id": "stage_facade_design_materials_stage_3",
@@ -266,7 +305,10 @@
           "be_rate": 0.0,
           "scale_with_N": false,
           "fixed_marked": false,
-          "notes": "Fixed budgeted amount (Fixed? column empty; treated as fixed literal)"
+          "notes": "Fixed budgeted amount (Fixed? column empty; treated as fixed literal)",
+          "be_cell": "B22",
+          "be_formula": "0.0",
+          "be_mode": "constant"
         },
         {
           "id": "heavy_equipment_light_towers",
@@ -279,7 +321,10 @@
           "be_rate": 2.155172414,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B23",
+          "be_formula": "=C23/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "generators_for_production",
@@ -292,7 +337,10 @@
           "be_rate": 0.3169371197,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B24",
+          "be_formula": "=C24/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "lighting_stage_1_main",
@@ -305,7 +353,10 @@
           "be_rate": 5.704868154,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B25",
+          "be_formula": "=C25/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "lighting_stage_2",
@@ -318,7 +369,10 @@
           "be_rate": 1.521298174,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B26",
+          "be_formula": "=C26/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "lighting_stage_3",
@@ -331,7 +385,10 @@
           "be_rate": 0.5070993915,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B27",
+          "be_formula": "=C27/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "led_video_walls",
@@ -344,7 +401,10 @@
           "be_rate": 1.901622718,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B28",
+          "be_formula": "=C28/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "sound_stage_1_main",
@@ -357,7 +417,10 @@
           "be_rate": 1.521298174,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B29",
+          "be_formula": "=C29/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "sound_stage_2",
@@ -370,7 +433,10 @@
           "be_rate": 0.5704868154,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B30",
+          "be_formula": "=C30/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "sound_stage_3",
@@ -383,7 +449,10 @@
           "be_rate": 0.3803245436,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B31",
+          "be_formula": "=C31/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "lasers",
@@ -396,7 +465,10 @@
           "be_rate": 0.6338742394,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B32",
+          "be_formula": "=C32/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "creative_venue_lighting",
@@ -409,7 +481,10 @@
           "be_rate": 1.267748479,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B33",
+          "be_formula": "=C33/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "general_white_light_towers",
@@ -422,7 +497,10 @@
           "be_rate": 0.3803245436,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B34",
+          "be_formula": "=C34/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "crash_barricade",
@@ -435,7 +513,10 @@
           "be_rate": 0.3169371197,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B35",
+          "be_formula": "=C35/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "co2_confetti_effects",
@@ -448,7 +529,10 @@
           "be_rate": 0.5070993915,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B36",
+          "be_formula": "=C36/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "foh_build",
@@ -461,7 +545,10 @@
           "be_rate": 0.3169371197,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B37",
+          "be_formula": "=C37/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "stage_scrims",
@@ -474,7 +561,10 @@
           "be_rate": 0.1901622718,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B38",
+          "be_formula": "=C38/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "video_content_creation_for_led_walls",
@@ -487,7 +577,10 @@
           "be_rate": 0.1901622718,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B39",
+          "be_formula": "=C39/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "directional_signage",
@@ -500,7 +593,10 @@
           "be_rate": 0.06338742394,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B40",
+          "be_formula": "=C40/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "stage_entrance_portals",
@@ -513,7 +609,10 @@
           "be_rate": 0.2535496957,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B41",
+          "be_formula": "=C41/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "additional_art_installations",
@@ -526,7 +625,10 @@
           "be_rate": 1.267748479,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B42",
+          "be_formula": "=C42/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "fireworks_show",
@@ -539,7 +641,10 @@
           "be_rate": 0.6338742394,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B43",
+          "be_formula": "=C43/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "visuals_and_inflatables",
@@ -552,7 +657,10 @@
           "be_rate": 0.6338742394,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B44",
+          "be_formula": "=C44/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "videography_and_documentary",
@@ -565,7 +673,10 @@
           "be_rate": 0.950811359,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B45",
+          "be_formula": "=C45/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "photographers",
@@ -578,7 +689,10 @@
           "be_rate": 0.6338742394,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B46",
+          "be_formula": "=C46/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "performers_stilt_walkers_clowns_workshops",
@@ -591,7 +705,10 @@
           "be_rate": 0.3169371197,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B47",
+          "be_formula": "=C47/K1",
+          "be_mode": "per_N"
         }
       ]
     },
@@ -611,7 +728,10 @@
           "be_rate": 57.04868154,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B48",
+          "be_formula": "=C48/K1",
+          "be_mode": "per_N"
         }
       ]
     },
@@ -632,7 +752,10 @@
           "be_rate": 0.3169371197,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F6",
+          "be_formula": "=G6/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "fliers_and_posters",
@@ -645,7 +768,10 @@
           "be_rate": 0.5070993915,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F7",
+          "be_formula": "=G7/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "programs_schedules_maps",
@@ -658,7 +784,10 @@
           "be_rate": 0.25,
           "scale_with_N": false,
           "fixed_marked": false,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)",
+          "be_cell": "F8",
+          "be_formula": "0.25",
+          "be_mode": "constant"
         },
         {
           "id": "email_marketing",
@@ -671,7 +800,10 @@
           "be_rate": 0.1267748479,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F9",
+          "be_formula": "=G9/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "marketing_stickers_or_other_marketing_items",
@@ -684,7 +816,10 @@
           "be_rate": 0.06338742394,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F10",
+          "be_formula": "=G10/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "hard_ticket_stock_if_printing_tickets",
@@ -697,7 +832,10 @@
           "be_rate": 0.1,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F11",
+          "be_formula": "=0.1",
+          "be_mode": "constant"
         },
         {
           "id": "web_hosting_email_hosting_and_domain",
@@ -710,7 +848,10 @@
           "be_rate": 0.01901622718,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F12",
+          "be_formula": "=G12/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "facebook_instagram_advertising",
@@ -723,7 +864,10 @@
           "be_rate": 14.0,
           "scale_with_N": false,
           "fixed_marked": false,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)",
+          "be_cell": "F13",
+          "be_formula": "14.0",
+          "be_mode": "constant"
         },
         {
           "id": "twitter_advertising",
@@ -736,7 +880,10 @@
           "be_rate": 8.0,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F14",
+          "be_formula": "8.0",
+          "be_mode": "constant"
         },
         {
           "id": "google_paid_search",
@@ -749,7 +896,10 @@
           "be_rate": 2.0,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F15",
+          "be_formula": "2.0",
+          "be_mode": "constant"
         },
         {
           "id": "adroll_remarketing",
@@ -762,7 +912,10 @@
           "be_rate": 5.0,
           "scale_with_N": false,
           "fixed_marked": false,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)",
+          "be_cell": "F16",
+          "be_formula": "5.0",
+          "be_mode": "constant"
         },
         {
           "id": "graphic_design",
@@ -775,7 +928,10 @@
           "be_rate": 0.3803245436,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F17",
+          "be_formula": "=G17/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "blog_partner_1",
@@ -788,7 +944,10 @@
           "be_rate": 0.06338742394,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F18",
+          "be_formula": "=G18/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "blog_partner_2",
@@ -801,7 +960,10 @@
           "be_rate": 0.06338742394,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F19",
+          "be_formula": "=G19/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "blog_partner_3",
@@ -814,7 +976,10 @@
           "be_rate": 0.06338742394,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F20",
+          "be_formula": "=G20/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "blog_partner_4",
@@ -827,7 +992,10 @@
           "be_rate": 0.06338742394,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F21",
+          "be_formula": "=G21/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "blog_partner_5",
@@ -840,7 +1008,10 @@
           "be_rate": 0.06338742394,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F22",
+          "be_formula": "=G22/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "blog_partner_6",
@@ -853,7 +1024,10 @@
           "be_rate": 0.06338742394,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F23",
+          "be_formula": "=G23/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "radio_ads",
@@ -866,7 +1040,10 @@
           "be_rate": 0.3169371197,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F24",
+          "be_formula": "=G24/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "street_team_bounties_paid_promos",
@@ -879,7 +1056,10 @@
           "be_rate": 1.5,
           "scale_with_N": false,
           "fixed_marked": false,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)",
+          "be_cell": "F25",
+          "be_formula": "=10*0.15",
+          "be_mode": "constant"
         },
         {
           "id": "national_promoter_partner_fees",
@@ -892,7 +1072,10 @@
           "be_rate": 1.0,
           "scale_with_N": false,
           "fixed_marked": false,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)",
+          "be_cell": "F26",
+          "be_formula": "1.0",
+          "be_mode": "constant"
         },
         {
           "id": "text_marketing",
@@ -905,7 +1088,10 @@
           "be_rate": 0.1267748479,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F27",
+          "be_formula": "=G27/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "print_partner_1",
@@ -918,7 +1104,10 @@
           "be_rate": 0.25,
           "scale_with_N": false,
           "fixed_marked": false,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)",
+          "be_cell": "F28",
+          "be_formula": "=0.25",
+          "be_mode": "constant"
         },
         {
           "id": "print_partner_2",
@@ -931,7 +1120,10 @@
           "be_rate": 0.1267748479,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F29",
+          "be_formula": "=G29/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "print_partner_3",
@@ -944,7 +1136,10 @@
           "be_rate": 0.06338742394,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F30",
+          "be_formula": "=G30/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "print_partner_4",
@@ -957,7 +1152,10 @@
           "be_rate": 0.06338742394,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F31",
+          "be_formula": "=G31/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "print_partner_5",
@@ -970,7 +1168,10 @@
           "be_rate": 0.06338742394,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F32",
+          "be_formula": "=G32/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "other_marketing",
@@ -983,7 +1184,10 @@
           "be_rate": 3.0,
           "scale_with_N": false,
           "fixed_marked": false,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)",
+          "be_cell": "F33",
+          "be_formula": "3.0",
+          "be_mode": "constant"
         }
       ]
     },
@@ -1004,7 +1208,10 @@
           "be_rate": 0.01901622718,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F37",
+          "be_formula": "=G37/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "gas_fuel",
@@ -1017,7 +1224,10 @@
           "be_rate": 0.4437119675,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F38",
+          "be_formula": "=G38/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "backline_tech_riders",
@@ -1030,7 +1240,10 @@
           "be_rate": 1.648073022,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F39",
+          "be_formula": "=G39/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "production_housing_for_staff",
@@ -1043,7 +1256,10 @@
           "be_rate": 0.5704868154,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F40",
+          "be_formula": "=G40/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "hotels_for_artists",
@@ -1056,7 +1272,10 @@
           "be_rate": 0.6338742394,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F41",
+          "be_formula": "=G41/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "runners_transportation_for_artists",
@@ -1069,7 +1288,10 @@
           "be_rate": 0.6338742394,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F42",
+          "be_formula": "=G42/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "production_food_water_hospitality_green_room_rental",
@@ -1082,7 +1304,10 @@
           "be_rate": 1.901622718,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F43",
+          "be_formula": "=G43/K1",
+          "be_mode": "per_N"
         }
       ]
     },
@@ -1104,7 +1329,10 @@
           "be_rate": 0.5704868154,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F47",
+          "be_formula": "=G47/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "walkie_talkies_batteries_chargers_etc",
@@ -1117,7 +1345,10 @@
           "be_rate": 0.08240365112,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F48",
+          "be_formula": "=G48/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "miscellaneous_onsite_internet_expense_water_drinking_station",
@@ -1130,7 +1361,10 @@
           "be_rate": 1.0,
           "scale_with_N": false,
           "fixed_marked": false,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)",
+          "be_cell": "F49",
+          "be_formula": "1.0",
+          "be_mode": "constant"
         },
         {
           "id": "staff_volunteer_security",
@@ -1143,7 +1377,10 @@
           "be_rate": 0.1267748479,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F50",
+          "be_formula": "=G50/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "stage_beach_balls_glow_sticks_audience_freebies",
@@ -1156,7 +1393,10 @@
           "be_rate": 0.03169371197,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F51",
+          "be_formula": "=G51/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "ems_medical_services",
@@ -1169,7 +1409,10 @@
           "be_rate": 1.901622718,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column)",
+          "be_cell": "F52",
+          "be_formula": "=G52/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "trash_dumpster_recycling_labor",
@@ -1182,7 +1425,10 @@
           "be_rate": 2.028397566,
           "scale_with_N": false,
           "fixed_marked": false,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)",
+          "be_cell": "F53",
+          "be_formula": "=G53/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "additional_power_water_needed_for_vendors_generators",
@@ -1195,7 +1441,10 @@
           "be_rate": 0.2218559838,
           "scale_with_N": false,
           "fixed_marked": false,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)",
+          "be_cell": "F54",
+          "be_formula": "=G54/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "sponsorship_costs_sales_persons",
@@ -1208,7 +1457,10 @@
           "be_rate": 0.5324543611,
           "scale_with_N": false,
           "fixed_marked": false,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)",
+          "be_cell": "F55",
+          "be_formula": "=G55/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "ferris_wheel_or_amusement_rides",
@@ -1221,7 +1473,10 @@
           "be_rate": 2.535496957,
           "scale_with_N": false,
           "fixed_marked": false,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)",
+          "be_cell": "F56",
+          "be_formula": "=G56/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "charity_donations",
@@ -1234,7 +1489,10 @@
           "be_rate": 0.2535496957,
           "scale_with_N": false,
           "fixed_marked": false,
-          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)"
+          "notes": "Fixed budgeted amount (marketing/preprod/misc G column) (Fixed? empty)",
+          "be_cell": "F57",
+          "be_formula": "=G57/K1",
+          "be_mode": "per_N"
         }
       ]
     },
@@ -1255,7 +1513,10 @@
           "be_rate": 0.1901622718,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B52",
+          "be_formula": "=C52/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "backstage_laminates",
@@ -1268,7 +1529,10 @@
           "be_rate": 0.0950811359,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B53",
+          "be_formula": "=C53/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "ticket_company_credit_card_processing_fees",
@@ -1281,7 +1545,10 @@
           "be_rate": 0.03,
           "scale_with_N": false,
           "fixed_marked": false,
-          "notes": "Fixed budgeted amount (Fixed? column empty; treated as fixed literal)"
+          "notes": "Fixed budgeted amount (Fixed? column empty; treated as fixed literal)",
+          "be_cell": "B54",
+          "be_formula": "0.03",
+          "be_mode": "constant"
         },
         {
           "id": "ticketing_fees",
@@ -1294,7 +1561,10 @@
           "be_rate": 0.0,
           "scale_with_N": true,
           "fixed_marked": false,
-          "notes": "Budgeted = B55*K1"
+          "notes": "Budgeted = B55*K1",
+          "be_cell": "B55",
+          "be_formula": "0.0",
+          "be_mode": "constant"
         },
         {
           "id": "fullfillment_box_shipping",
@@ -1307,7 +1577,10 @@
           "be_rate": 0.0,
           "scale_with_N": true,
           "fixed_marked": false,
-          "notes": "Budgeted = B56*K1"
+          "notes": "Budgeted = B56*K1",
+          "be_cell": "B56",
+          "be_formula": "0.0",
+          "be_mode": "constant"
         },
         {
           "id": "wristband_swap_fees",
@@ -1320,7 +1593,10 @@
           "be_rate": 0.0,
           "scale_with_N": false,
           "fixed_marked": false,
-          "notes": "Fixed budgeted amount (Fixed? column empty; treated as fixed literal)"
+          "notes": "Fixed budgeted amount (Fixed? column empty; treated as fixed literal)",
+          "be_cell": "B57",
+          "be_formula": null,
+          "be_mode": "constant"
         }
       ]
     },
@@ -1341,7 +1617,10 @@
           "be_rate": 0.06338742394,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B61",
+          "be_formula": "=C61/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "hospitality_line_manager",
@@ -1354,7 +1633,10 @@
           "be_rate": 0.0950811359,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B62",
+          "be_formula": "=C62/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "security",
@@ -1367,7 +1649,10 @@
           "be_rate": 3.803245436,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B63",
+          "be_formula": "=C63/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "production_manager",
@@ -1380,7 +1665,10 @@
           "be_rate": 1.267748479,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B64",
+          "be_formula": "=C64/$K$1",
+          "be_mode": "per_N"
         },
         {
           "id": "marketing_manager",
@@ -1393,7 +1681,10 @@
           "be_rate": 0.950811359,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B65",
+          "be_formula": "=C65/$K$1",
+          "be_mode": "per_N"
         },
         {
           "id": "pr_manager",
@@ -1406,7 +1697,10 @@
           "be_rate": 0.3169371197,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B66",
+          "be_formula": "=C66/$K$1",
+          "be_mode": "per_N"
         },
         {
           "id": "inventory_manager",
@@ -1419,7 +1713,10 @@
           "be_rate": 0.3803245436,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B67",
+          "be_formula": "=C67/$K$1",
+          "be_mode": "per_N"
         },
         {
           "id": "front_gate_ticketing_manager",
@@ -1432,7 +1729,10 @@
           "be_rate": 0.1901622718,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B68",
+          "be_formula": "=C68/$K$1",
+          "be_mode": "per_N"
         },
         {
           "id": "front_gate_ticketing_assistant_manager",
@@ -1445,7 +1745,10 @@
           "be_rate": 0.0950811359,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B69",
+          "be_formula": "=C69/$K$1",
+          "be_mode": "per_N"
         },
         {
           "id": "merchandise_manager",
@@ -1458,7 +1761,10 @@
           "be_rate": 0.1901622718,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B70",
+          "be_formula": "=C70/$K$1",
+          "be_mode": "per_N"
         },
         {
           "id": "merchandise_assistant_manager",
@@ -1471,7 +1777,10 @@
           "be_rate": 0.0950811359,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B71",
+          "be_formula": "=C71/$K$1",
+          "be_mode": "per_N"
         },
         {
           "id": "labor_hands",
@@ -1484,7 +1793,10 @@
           "be_rate": 0.1584685598,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B72",
+          "be_formula": "=C72/$K$1",
+          "be_mode": "per_N"
         },
         {
           "id": "site_opps_manager",
@@ -1497,7 +1809,10 @@
           "be_rate": 0.1267748479,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B73",
+          "be_formula": "=C73/$K$1",
+          "be_mode": "per_N"
         },
         {
           "id": "total_owner_annual_salaries",
@@ -1510,7 +1825,10 @@
           "be_rate": 6.338742394,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B74",
+          "be_formula": "=C74/K1",
+          "be_mode": "per_N"
         }
       ]
     },
@@ -1531,7 +1849,10 @@
           "be_rate": 0.8874239351,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B78",
+          "be_formula": "=C78/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "business_registration_and_fees",
@@ -1544,7 +1865,10 @@
           "be_rate": 0.01584685598,
           "scale_with_N": false,
           "fixed_marked": true,
-          "notes": "Fixed budgeted amount"
+          "notes": "Fixed budgeted amount",
+          "be_cell": "B79",
+          "be_formula": "=C79/K1",
+          "be_mode": "per_N"
         },
         {
           "id": "sales_taxes",
@@ -1557,7 +1881,10 @@
           "be_rate": 0.1,
           "scale_with_N": true,
           "fixed_marked": false,
-          "notes": "C80=B80*K1*K2*0.15 = 0.10 * N * break_even_ticket * 0.15"
+          "notes": "C80=B80*K1*K2*0.15 = 0.10 * N * break_even_ticket * 0.15",
+          "be_cell": "B80",
+          "be_formula": "0.1",
+          "be_mode": "sales_tax_rate_constant"
         }
       ]
     }
@@ -1754,5 +2081,66 @@
     "Insurance C8 and several production/marketing lines lack Fixed? mark but are literal dollar amounts \u2014 treated as fixed.",
     "INCOME & GOALS tracks actuals; scenario P&L uses EXPENSES K-column simulator. Ancillaries K33:K45 and addbacks K27:K28 taken as fixed scenario amounts.",
     "K2 formula uses 100%-K8 style; modeled as (1 - p_camp)."
-  ]
+  ],
+  "sheet_targets_vs_N": {
+    "source": "LibreOffice headless recalculation of Master Budget copy with K1 set to N (all other inputs as in workbook); ancillaries K33:K45 fixed as in sheet",
+    "cells": {
+      "5000": {
+        "K2": 232.705,
+        "C80": 17452.875,
+        "C81": 24577.875,
+        "C54": 37492.275,
+        "C58": 39742.275,
+        "C17": 112475.0,
+        "G34": 81900.0,
+        "G3": 1157695.15,
+        "K22": 1249742.5,
+        "K24": 92047.35,
+        "K30": 147047.35,
+        "K47": 290947.35
+      },
+      "7888": {
+        "K2": 168.092956,
+        "C80": 19888.7586,
+        "C81": 27013.7586,
+        "C54": 59147.81304,
+        "C58": 61397.81304,
+        "C17": 141355.0,
+        "G34": 81900.0,
+        "G3": 1210666.57164,
+        "K22": 1971593.768,
+        "K24": 760927.19636,
+        "K30": 815927.19636,
+        "K47": 959827.19636
+      },
+      "12000": {
+        "K2": 129.76125,
+        "C80": 23357.025,
+        "C81": 30482.025,
+        "C54": 89981.46,
+        "C58": 92231.46,
+        "C17": 182475.0,
+        "G34": 81900.0,
+        "G3": 1286088.485,
+        "K22": 2999382.0,
+        "K24": 1713293.515,
+        "K30": 1768293.515,
+        "K47": 1912193.515
+      },
+      "20000": {
+        "K2": 100.34875,
+        "C80": 30104.625,
+        "C81": 37229.625,
+        "C54": 149969.1,
+        "C58": 152219.1,
+        "C17": 262475.0,
+        "G34": 81900.0,
+        "G3": 1432823.725,
+        "K22": 4998970.0,
+        "K24": 3566146.275,
+        "K30": 3621146.275,
+        "K47": 3765046.275
+      }
+    }
+  }
 }

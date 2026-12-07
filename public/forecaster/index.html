@@ -88,6 +88,30 @@
         <label id="limitRegWrap" hidden>Cap
           <input type="number" id="limitRegistrations" min="1" step="1" placeholder="e.g. 8000" />
         </label>
+        <div class="preset-pick" id="presetPick">
+          <div class="grid-2">
+            <label>Event model <span class="cell-ref" title="Preset — WORKBOOK lines or labelled ASSUMPTION; see Assumption ledger">preset</span>
+              <select id="presetEventType">
+                <option value="multiday_camping" selected>Multi-day camping (Master Budget)</option>
+                <option value="city">City event (big-city venue)</option>
+                <option value="homegrown">Small / medium homegrown</option>
+                <option value="remote_city">Build-a-city (remote camping)</option>
+              </select>
+            </label>
+            <label>Lineup booked <span class="cell-ref" title="Sets talent cost + Monte Carlo talent/draw spread">preset</span>
+              <select id="presetLineup">
+                <option value="zero" selected>0% booked</option>
+                <option value="half">50% known</option>
+                <option value="full">100% known</option>
+              </select>
+            </label>
+          </div>
+          <label id="presetActsWrap" hidden>Known acts + fees <span class="cell-ref" title="One per line: Name, fee (e.g. DJ Example, 25000 or 25k)">name, fee</span>
+            <textarea id="presetActs" rows="3" placeholder="Headliner, 120000&#10;Support act, 25k"></textarea>
+          </label>
+          <p class="footer-note" id="presetHint" style="text-align:left;padding:0.25rem 0;margin:0"></p>
+        </div>
+
         <details class="addon-acc" id="lineupCard">
           <summary>Lineup, artist pay &amp; date effects <span class="cell-ref">talent-draw.v2</span></summary>
           <p class="footer-note" style="text-align:left;padding:0.25rem 0;margin:0">
@@ -196,14 +220,28 @@
             </select>
           </label>
           <div id="rfidQtyPanel" hidden>
+            <div class="grid-2" style="margin-top:0.5rem">
+              <label>Show days <span class="cell-ref" title="Basic Scenario G6 — multiplies scanners, registration, POS">G6</span>
+                <input type="number" id="rfidShowDays" min="1" step="1" placeholder="auto (event days)" />
+              </label>
+              <label>Active days <span class="cell-ref" title="Basic Scenario H6 — multiplies labor; per diem = 500 + 55×H">H6</span>
+                <input type="number" id="rfidActiveDays" min="1" step="1" placeholder="auto (show + 2)" />
+              </label>
+              <label>Traveling crew <span class="cell-ref" title="Basic Scenario U6 — shipping, traveling labor, per diem">U6</span>
+                <input type="number" id="rfidTravelers" min="0" step="1" placeholder="3" />
+              </label>
+              <label>Local crew <span class="cell-ref" title="Basic Scenario V6 — local labor">V6</span>
+                <input type="number" id="rfidLocals" min="0" step="1" placeholder="2" />
+              </label>
+            </div>
             <div class="rfid-table-wrap">
               <table class="pnl rfid-qty" id="rfidQtyTable">
                 <thead>
-                  <tr><th>Line</th><th class="num">Unit $</th><th class="num">Qty</th><th class="num">Extended</th></tr>
+                  <tr><th>Line</th><th class="num">Unit $</th><th class="num">Qty</th><th class="num">× Days</th><th class="num">Extended</th></tr>
                 </thead>
                 <tbody id="rfidQtyBody"></tbody>
                 <tfoot>
-                  <tr class="total"><td colspan="3">RFID / Cashless subtotal</td><td class="num" id="rfidSubtotal">$0.00</td></tr>
+                  <tr class="total"><td colspan="4">RFID / Cashless subtotal</td><td class="num" id="rfidSubtotal">$0.00</td></tr>
                 </tfoot>
               </table>
             </div>
@@ -267,7 +305,7 @@
             <div class="rfid-table-wrap">
               <table class="pnl rfid-qty" id="safetyWeatherQtyTable">
                 <thead>
-                  <tr><th>Line</th><th class="num">Unit $</th><th class="num">Qty</th><th class="num">Extended</th></tr>
+                  <tr><th>Line</th><th class="num">Unit $</th><th class="num">Qty</th><th class="num">× Days</th><th class="num">Extended</th></tr>
                 </thead>
                 <tbody id="safetyWeatherQtyBody"></tbody>
                 <tfoot>
@@ -503,6 +541,7 @@
   <script src="js/ticket_tiers.js"></script>
   <script src="js/sponsors_booths.js"></script>
   <script src="js/monte_carlo.js"></script>
+  <script src="js/presets.js"></script>
   <script src="js/competitor_score.js"></script>
   <script src="js/competitors.js"></script>
   <script src="js/poster.js"></script>

@@ -98,7 +98,14 @@
     opts = opts || {};
     const draws = opts.draws || 5000;
     const presetName = opts.preset || "base";
-    const preset = PRESETS[presetName] || PRESETS.base;
+    const preset0 = PRESETS[presetName] || PRESETS.base;
+    // Simulator presets (event type × lineup status) can widen/narrow the attendance band
+    const spread = Number(baseOptions && baseOptions.mc_attn_spread) > 0 ? Number(baseOptions.mc_attn_spread) : 1;
+    const preset = Object.assign({}, preset0, { attnLo: preset0.attnLo * spread, attnHi: preset0.attnHi * spread });
+    const talentSigma =
+      Number.isFinite(Number(baseOptions && baseOptions.mc_talent_sigma)) && baseOptions.mc_talent_sigma != null
+        ? Math.max(0, Number(baseOptions.mc_talent_sigma))
+        : 0.22;
     const rng = mulberry32(opts.seed != null ? opts.seed : 42);
     const engine = global.BudgetEngine;
 
@@ -138,7 +145,7 @@
       }
       const attnMult = triangular01(rng, attnLo, attnHi);
       const ticketMult = 1 + (rng() - 0.5) * 0.16; // ±8% avg ticket
-      const talentMult = lognormalRightSkew(rng, 0.22); // right-skew cost risk
+      const talentMult = lognormalRightSkew(rng, talentSigma); // right-skew cost risk (σ from lineup preset; default 0.22)
       const prodMult = 0.9 + rng() * 0.25; // 0.9–1.15
       const sponsorFrac = betaSample(rng, 2, 5); // sponsor realization 0–1-ish, mean ~0.29
       let campMix = Math.min(0.99, Math.max(0.05, base.p_camp + (rng() - 0.5) * 0.2));

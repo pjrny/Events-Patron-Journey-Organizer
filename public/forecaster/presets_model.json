@@ -1,0 +1,121 @@
+{
+  "id": "simulator_presets_v1",
+  "label": "Simulator presets (event type × lineup status)",
+  "note": "Two independent selectors that combine. Every value is either WORKBOOK (Master Budget cell/ratio) or ASSUMPTION (with a short reason) so research can replace it later. Default = multi-day camping + 0% booked = Master Budget exactly.",
+  "default": { "event_type": "multiday_camping", "lineup_status": "zero" },
+  "event_types": {
+    "multiday_camping": {
+      "label": "Multi-day camping festival (Master Budget)",
+      "short": "Multi-day",
+      "description": "2–3+ days, camping, Master Budget as-is. Use ticket tiers (step 2) for day vs weekend passes.",
+      "suggest": { "show_days": 3, "camping": true },
+      "patches": [],
+      "ledger": [
+        { "label": "Event type: multi-day camping", "detail": "Master Budget lines unchanged (EXPENSES & TICKET SCENARIOS C6:C80, G6:G57; K8 camp mix 90%)", "basis": "WORKBOOK" },
+        { "label": "Show days default 3", "detail": "Master Budget has no day count; 3 matches the planner/safety default", "basis": "ASSUMPTION" },
+        { "label": "Day vs weekend passes", "detail": "Model with ticket tiers in step 2; default tiers rebuild K22", "basis": "WORKBOOK" }
+      ]
+    },
+    "city": {
+      "label": "City event (inside a big city)",
+      "short": "City",
+      "description": "Venue rental / clear-span, no camping, transit access, higher venue + security per head, curfew.",
+      "suggest": { "show_days": 2, "camping": false, "p_camp": 0, "camp_fee": 0, "end_time": "23:00" },
+      "patches": [
+        { "op": "option", "key": "p_camp", "value": 0, "basis": "WORKBOOK", "why": "K8 camp mix set to 0 — no camping in a city venue" },
+        { "op": "option", "key": "camp_fee", "value": 0, "basis": "WORKBOOK", "why": "K6 camping fee not charged" },
+        { "op": "option", "key": "wizard_camping", "value": false, "basis": "WORKBOOK", "why": "Camping ×1.10 modifier off" },
+        { "op": "line_rate", "line": "venue", "value": 15, "basis": "ASSUMPTION", "why": "Venue B6 $10/head → $15/head: city venue rental / clear-span costs more per head than rural grounds" },
+        { "op": "line_mult", "line": "portapotties_ga", "value": 0.5, "basis": "ASSUMPTION", "why": "Permanent venue restrooms cover part of the need (C9 × 0.5)" },
+        { "op": "line_mult", "line": "shower_trailer_vip", "value": 0, "basis": "WORKBOOK", "why": "C13 is a camping amenity" },
+        { "op": "line_mult", "line": "bathroom_trailer_vip", "value": 0, "basis": "WORKBOOK", "why": "C14 is a camping amenity" },
+        { "op": "line_per_head", "line": "security", "value": 5.7049, "basis": "ASSUMPTION", "why": "Security C63 $30,000/7,888 = $3.80/head × 1.5 for urban crowd control, scales with N" },
+        { "op": "line_mult", "line": "golf_carts", "value": 0.5, "basis": "ASSUMPTION", "why": "Smaller footprint, fewer carts (G47 × 0.5)" },
+        { "op": "adder", "dept": "site", "id": "city_permits_police_curfew", "label": "City permits, police detail & curfew compliance", "per_head": 2.0, "basis": "ASSUMPTION", "why": "Not in Master Budget; placeholder $2/head until city permit research" },
+        { "op": "ancillary_mult", "anc": "upgraded_campsite_sales", "value": 0, "basis": "WORKBOOK", "why": "K36 campsite upgrades — no camping" },
+        { "op": "ancillary_mult", "anc": "net_shower_trailer_income", "value": 0, "basis": "WORKBOOK", "why": "K45 — no shower trailers" },
+        { "op": "ancillary_mult", "anc": "net_festi_cart_transport", "value": 0, "basis": "ASSUMPTION", "why": "K42 — transit access replaces on-site carts" },
+        { "op": "ancillary_mult", "anc": "parking_income", "value": 0, "basis": "ASSUMPTION", "why": "K39 — city parking usually not promoter revenue" },
+        { "op": "ancillary_mult", "anc": "net_ice", "value": 0.5, "basis": "ASSUMPTION", "why": "K35 — no campers buying ice" }
+      ],
+      "ledger": [
+        { "label": "Curfew", "detail": "End time defaults to 23:00 — check the city's sound ordinance", "basis": "ASSUMPTION" }
+      ]
+    },
+    "homegrown": {
+      "label": "Small / medium homegrown",
+      "short": "Homegrown",
+      "description": "About 1–5k people, local talent heavy, lean production.",
+      "suggest": { "N": 2500, "show_days": 1 },
+      "patches": [
+        { "op": "line_mult", "line": "lineup_artists_music", "value": 0.2, "basis": "ASSUMPTION", "why": "Local-heavy lineup: talent C48 $450k × 0.2 = $90k" },
+        { "op": "dept_mult", "dept": "production", "value": 0.4, "basis": "ASSUMPTION", "why": "Lean production (one main stage, rented rig): C20:C47 × 0.4" },
+        { "op": "line_mult", "line": "stage_facade_design_materials_stage_2", "value": 0, "basis": "ASSUMPTION", "why": "Single stage" },
+        { "op": "line_mult", "line": "stage_facade_design_materials_stage_3", "value": 0, "basis": "ASSUMPTION", "why": "Single stage" },
+        { "op": "line_mult", "line": "lighting_stage_3", "value": 0, "basis": "ASSUMPTION", "why": "Single stage" },
+        { "op": "line_mult", "line": "sound_stage_3", "value": 0, "basis": "ASSUMPTION", "why": "Single stage" },
+        { "op": "dept_mult", "dept": "site", "value": 0.6, "basis": "ASSUMPTION", "why": "Smaller site: fixed site lines C7:C16 × 0.6 (venue C6 still $10/head)" },
+        { "op": "dept_mult", "dept": "marketing", "value": 0.5, "basis": "ASSUMPTION", "why": "Local reach: G6:G33 × 0.5" },
+        { "op": "dept_mult", "dept": "pre_production", "value": 0.5, "basis": "ASSUMPTION", "why": "Fewer touring artists: G37:G43 × 0.5" },
+        { "op": "dept_mult", "dept": "misc", "value": 0.5, "basis": "ASSUMPTION", "why": "G47:G57 × 0.5" },
+        { "op": "line_mult", "line": "ferris_wheel_or_amusement_rides", "value": 0, "basis": "ASSUMPTION", "why": "No rides at this size" },
+        { "op": "dept_mult", "dept": "staff", "value": 0.5, "basis": "ASSUMPTION", "why": "Smaller crew and owner draw: C61:C74 × 0.5" }
+      ],
+      "ledger": []
+    },
+    "remote_city": {
+      "label": "Build-a-city (remote camping festival)",
+      "short": "Build-a-city",
+      "description": "Remote site: camping on, infrastructure, water, sanitation, shuttles, medical, bigger safety/weather reserve.",
+      "suggest": { "show_days": 3, "camping": true },
+      "patches": [
+        { "op": "option", "key": "wizard_camping", "value": true, "basis": "WORKBOOK", "why": "Camping on (K8 90% camp mix kept)" },
+        { "op": "dept_mult", "dept": "site", "value": 1.25, "basis": "ASSUMPTION", "why": "Greenfield infrastructure (power distribution, roads, fencing): fixed site lines × 1.25" },
+        { "op": "line_mult", "line": "portapotties_ga", "value": 1.5, "basis": "ASSUMPTION", "why": "Overnight campers need more units and service runs (C9 × 1.5)" },
+        { "op": "line_mult", "line": "ems_medical_services", "value": 1.5, "basis": "ASSUMPTION", "why": "Far from hospitals → on-site clinic + transport (G52 × 1.5)" },
+        { "op": "line_mult", "line": "trash_dumpster_recycling_labor", "value": 1.25, "basis": "ASSUMPTION", "why": "Camp waste (G53 × 1.25)" },
+        { "op": "line_mult", "line": "additional_power_water_needed_for_vendors_generators", "value": 2, "basis": "ASSUMPTION", "why": "No grid/water hookups (G54 × 2)" },
+        { "op": "line_mult", "line": "security", "value": 1.25, "basis": "ASSUMPTION", "why": "24-hour campground security (C63 × 1.25)" },
+        { "op": "adder", "dept": "site", "id": "remote_water_sanitation", "label": "Potable water + greywater hauling", "per_head": 1.5, "basis": "ASSUMPTION", "why": "Not in Master Budget; placeholder $1.50/head" },
+        { "op": "adder", "dept": "misc", "id": "remote_shuttles", "label": "Shuttles / transport from town", "per_head": 6.0, "basis": "ASSUMPTION", "why": "Not in Master Budget; placeholder $6/head" },
+        { "op": "adder", "dept": "misc", "id": "remote_safety_weather_reserve", "label": "Safety & weather contingency reserve", "per_head": 3.0, "basis": "ASSUMPTION", "why": "Remote evacuation/shelter risk; placeholder $3/head" },
+        { "op": "mc", "key": "attn_spread", "value": 1.15, "basis": "ASSUMPTION", "why": "Access + weather risk widens the attendance band 15%" }
+      ],
+      "ledger": []
+    }
+  },
+  "lineup_statuses": {
+    "zero": {
+      "label": "0% of the lineup booked",
+      "short": "0% booked",
+      "known_share": 0,
+      "talent_sigma_unbooked": 0.22,
+      "attn_spread": 1.0,
+      "ledger": [
+        { "label": "Lineup 0% booked", "detail": "Talent = budget C48 as a band (lognormal σ 0.22, the engine's existing talent risk); attendance band unchanged", "basis": "ASSUMPTION" }
+      ]
+    },
+    "half": {
+      "label": "50% of the lineup known",
+      "short": "50% known",
+      "known_share": 0.5,
+      "talent_sigma_unbooked": 0.22,
+      "talent_sigma_known": 0.05,
+      "attn_spread": 0.85,
+      "ledger": [
+        { "label": "Lineup 50% known", "detail": "Talent = entered fees + 50% of budget C48 for open slots; only open slots carry σ 0.22, known fees σ 0.05; attendance band × 0.85 (known draw)", "basis": "ASSUMPTION" }
+      ]
+    },
+    "full": {
+      "label": "100% of the lineup known",
+      "short": "100% known",
+      "known_share": 1,
+      "talent_sigma_unbooked": 0.22,
+      "talent_sigma_known": 0.05,
+      "attn_spread": 0.7,
+      "ledger": [
+        { "label": "Lineup 100% known", "detail": "Talent = entered fees (falls back to budget C48 if none); σ 0.05 for riders/overages; attendance band × 0.7", "basis": "ASSUMPTION" }
+      ]
+    }
+  }
+}
