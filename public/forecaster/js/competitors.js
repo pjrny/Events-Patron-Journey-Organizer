@@ -12,7 +12,12 @@
       same_state: "same state",
       same_city: "same city",
       date_overlap_or_same_month: "date overlap / same month",
-      size_band: "size band 0.5×–2×",
+      size_band: "size band 0.5×–2× / same band",
+      within_25mi: "within 25 mi",
+      within_75mi: "within 75 mi",
+      within_150mi: "within 150 mi",
+      typical_slot_clash: "typical weekend slot overlaps yours (not a confirmed date)",
+      typical_slot_near: "typical slot within 2 weeks of yours (not a confirmed date)",
     };
     return map[r] || r;
   }
@@ -21,9 +26,10 @@
    * @param {object} self - UI profile
    * @param {array} festivals
    */
-  function match(self, festivals) {
+  function match(self, festivals, calibration) {
     const list = Array.isArray(festivals) ? festivals : [];
-    if (!list.length) {
+    const calRows = calibration && Array.isArray(calibration.rows) ? calibration.rows : [];
+    if (!list.length && !calRows.length) {
       return {
         matches: [],
         empty: true,
@@ -57,10 +63,18 @@
       };
     }
 
-    // Score all; take top 8 with score > 0
-    const ranked = scorer.topN(input, list, 8).filter(function (x) {
-      return x.score > 0;
-    });
+    // Score all; take top 8 with score > 0 (calibration rows + festivals.json, deduped by name+city)
+    let ranked, totalPool = list.length, deduped = 0;
+    if (calRows.length && typeof scorer.topNMerged === "function") {
+      const mm = scorer.topNMerged(input, list, calibration, 8);
+      ranked = mm.top;
+      totalPool = mm.total;
+      deduped = mm.deduped;
+    } else {
+      ranked = scorer.topN(input, list, 8).filter(function (x) {
+        return x.score > 0;
+      });
+    }
 
     const matches = ranked.map(function (m) {
       return {
@@ -71,6 +85,9 @@
             return r !== "directory match, dates may be stale";
           })
           .map(reasonLabel),
+        distance_mi: m.distance_mi == null ? null : m.distance_mi,
+        source: m.source || "directory",
+        slotLabel: m.slotLabel || null,
         stale: !!m.stale,
         staleLabel: m.staleLabel || (m.stale ? "directory match, dates may be stale" : null),
       };
@@ -79,15 +96,17 @@
     return {
       matches: matches,
       empty: false,
-      total: list.length,
+      total: totalPool,
+      calibration_rows: calRows.length,
+      deduped: deduped,
       message:
         matches.length === 0
-          ? "No scored matches among " + list.length.toLocaleString() + " festivals."
+          ? "No scored matches among " + totalPool.toLocaleString() + " festivals."
           : "Top " +
             matches.length +
             " of " +
-            list.length.toLocaleString() +
-            " directory festivals.",
+            totalPool.toLocaleString() +
+            " festivals" + (calRows.length ? " (" + calRows.length.toLocaleString() + " calibration-file listings + directory, deduped by name+city; calibration dates are a typical weekend slot, not confirmed)" : " (directory)") + ".",
     };
   }
 

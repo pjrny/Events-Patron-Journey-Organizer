@@ -8,6 +8,7 @@
   const LS_KEY = "festival_forecaster_v1_draft";
   let model = null;
   let festivals = [];
+  let calibration = null; // compact Event calibration file (calibration_festivals.json), built by CompetitorScore.buildCalibration
   let lastPnL = null;
   let lastMC = null;
   let lastBudget = null;
@@ -735,7 +736,7 @@
       const pres = Presets.resolve(form.preset, model);
       add("Preset: " + pres.labels.event_type + " · " + pres.labels.lineup_status, !pres.is_default, pres.is_default ? "default = Master Budget" : "", "preset");
       pres.ledger.forEach(function (row) {
-        add(row.label, true, (row.basis === "ASSUMPTION" ? "ASSUMPTION — " : "WORKBOOK — ") + (row.detail || ""), "preset");
+        add(row.label, true, (row.basis === "ASSUMPTION" ? "ASSUMPTION — " : "WORKBOOK — ") + (row.detail || ""), row.source && row.source !== "preset" ? row.source : "preset");
       });
       pres.warnings.forEach(function (wmsg) { add("Preset warning", true, wmsg, "preset"); });
     }
@@ -1231,7 +1232,7 @@
       start: profile.start_date || profile.start,
       end: profile.end_date || profile.end,
     };
-    const out = Competitors.match(self, festivals);
+    const out = Competitors.match(self, festivals, calibration);
     const box = $("#competitorList");
     if (out.empty) {
       box.innerHTML =
@@ -1259,6 +1260,8 @@
             (where ? " · " + escapeHtml(where) : "") +
             "</span><span>score " +
             m.score +
+            (m.distance_mi != null ? " <span class='badge'>" + m.distance_mi + " mi</span>" : "") +
+            (m.slotLabel ? " <span class='badge'>" + escapeHtml(m.slotLabel) + "</span>" : "") +
             (m.stale ? " <span class='badge'>month-day; listing year may be stale</span>" : "") +
             "</span></div><div class='reasons'>" +
             escapeHtml(m.reasons.join(" · ") || "—") +
@@ -1838,7 +1841,20 @@
         ". Drafts stay in localStorage.",
       "info"
     );
-    // Full festivals.json (~7.7MB, 26,780 rows) via fetch — not baked into HTML.
+    // Compact calibration directory (~1.4 MB raw / ~0.3 MB gzip): lat/lon + typical-slot dates, no contact/ticket fields.
+    try {
+      fetch("calibration_festivals.json", { cache: "no-store" })
+        .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+        .then(function (payload) {
+          calibration = CompetitorScore.buildCalibration(payload);
+          if (lastPnL) {
+            const { profile } = readForm();
+            renderCompetitors({ ...profile, N: lastPnL.N, attendance: lastPnL.N, start: profile.start_date, end: profile.end_date, category: profile.type, subcategory: profile.subtype }, lastPnL);
+          }
+        })
+        .catch(function () { /* competitor panel falls back to festivals.json only */ });
+    } catch (e) { /* ignore */ }
+    // Full festivals.json (~6.9MB, 26,780 rows; no contact fields) via fetch — not baked into HTML.
     // Requires static server (npx serve, python -m http.server, etc.).
     flash("Loading festivals.json…", "info");
     try {

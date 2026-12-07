@@ -9,6 +9,32 @@
       "short": "Multi-day",
       "description": "2–3+ days, camping, Master Budget as-is. Use ticket tiers (step 2) for day vs weekend passes.",
       "suggest": { "show_days": 3, "camping": true },
+      "calibration": [
+        {
+          "key": "show_days",
+          "old": 3,
+          "new": 3,
+          "applied": false,
+          "n": 5629,
+          "p10": 2,
+          "p50": 3,
+          "p90": 10,
+          "source": "Event calibration file (n=5629)",
+          "why": "Sample P50 = 3 days (multiday tag, all categories; Music n=955 also P50 3). Default kept — already matches."
+        },
+        {
+          "key": "N",
+          "old": 7888,
+          "new": 7888,
+          "applied": false,
+          "n": 614,
+          "p10": 400,
+          "p50": 7250,
+          "p90": 80000,
+          "source": "Event calibration file (n=614 with attendance; Music-only n=114, P50 4,500)",
+          "why": "N0 stays 7,888 = Master Budget (workbook wins). Sample P50 7,250 (Music 4,500) brackets it; band is very wide."
+        }
+      ],
       "patches": [],
       "ledger": [
         { "label": "Event type: multi-day camping", "detail": "Master Budget lines unchanged (EXPENSES & TICKET SCENARIOS C6:C80, G6:G57; K8 camp mix 90%)", "basis": "WORKBOOK" },
@@ -20,7 +46,34 @@
       "label": "City event (inside a big city)",
       "short": "City",
       "description": "Venue rental / clear-span, no camping, transit access, higher venue + security per head, curfew.",
-      "suggest": { "show_days": 2, "camping": false, "p_camp": 0, "camp_fee": 0, "end_time": "23:00" },
+      "suggest": { "N": 5000, "show_days": 2, "camping": false, "p_camp": 0, "camp_fee": 0, "end_time": "23:00" },
+      "calibration": [
+        {
+          "key": "N",
+          "old": 7888,
+          "new": 5000,
+          "applied": true,
+          "n": 715,
+          "p10": 400,
+          "p50": 5000,
+          "p90": 60000,
+          "source": "Event calibration file (n=715 with attendance; Music-only n=95, P50 5,000)",
+          "why": "City default N was the Master Budget 7,888 (inherited). City-tagged listings have P50 5,000 attendance; Music-only subset agrees (P50 5,000, P10 620, P90 50,000). Band is wide: edit N freely."
+        },
+        {
+          "key": "show_days",
+          "old": 2,
+          "new": 2,
+          "applied": false,
+          "n": 6879,
+          "p10": 1,
+          "p50": 2,
+          "p90": 5,
+          "source": "Event calibration file (n=6879)",
+          "why": "Sample P50 = 2 days; default kept."
+        }
+      ],
+
       "patches": [
         { "op": "option", "key": "p_camp", "value": 0, "basis": "WORKBOOK", "why": "K8 camp mix set to 0 — no camping in a city venue" },
         { "op": "option", "key": "camp_fee", "value": 0, "basis": "WORKBOOK", "why": "K6 camping fee not charged" },
@@ -46,7 +99,34 @@
       "label": "Small / medium homegrown",
       "short": "Homegrown",
       "description": "About 1–5k people, local talent heavy, lean production.",
-      "suggest": { "N": 2500, "show_days": 1 },
+      "suggest": { "N": 2500, "show_days": 2 },
+      "calibration": [
+        {
+          "key": "show_days",
+          "old": 1,
+          "new": 2,
+          "applied": true,
+          "n": 1394,
+          "p10": 1,
+          "p50": 2,
+          "p90": 6,
+          "source": "Event calibration file (n=1394)",
+          "why": "Homegrown-tagged listings: P50 = 2 days (P10 1, P90 6; 44% are 1-day, so 1 is a close second); Music-only n=116 also P50 2. Listed span is real (not rolled-forward)."
+        },
+        {
+          "key": "N",
+          "old": 2500,
+          "new": 2500,
+          "applied": false,
+          "n": 53,
+          "p10": 140,
+          "p50": 2500,
+          "p90": 8800,
+          "source": "Event calibration file (n=53 community-signal homegrown with attendance)",
+          "why": "N=2,500 kept. The attendance-tagged homegrown subset (n=524, P50 1,500) is truncated BY DEFINITION (<5k), so it is not used. The community-signal-only subset (n=53) has P50 2,500 — confirms the default but is small."
+        }
+      ],
+      
       "patches": [
         { "op": "line_mult", "line": "lineup_artists_music", "value": 0.2, "basis": "ASSUMPTION", "why": "Local-heavy lineup: talent C48 $450k × 0.2 = $90k" },
         { "op": "dept_mult", "dept": "production", "value": 0.4, "basis": "ASSUMPTION", "why": "Lean production (one main stage, rented rig): C20:C47 × 0.4" },
@@ -68,6 +148,32 @@
       "short": "Build-a-city",
       "description": "Remote site: camping on, infrastructure, water, sanitation, shuttles, medical, bigger safety/weather reserve.",
       "suggest": { "show_days": 3, "camping": true },
+      "calibration": [
+        {
+          "key": "N",
+          "old": null,
+          "new": null,
+          "applied": false,
+          "n": 10,
+          "p10": 245,
+          "p50": 1250,
+          "p90": 5100,
+          "source": "Event calibration file (n=10 with attendance) — below the n>=30 threshold",
+          "why": "Not applied: only 10 camping_destination listings have attendance (need >=30). Remote-city N stays at the workbook/ASSUMPTION value."
+        },
+        {
+          "key": "show_days",
+          "old": 3,
+          "new": 3,
+          "applied": false,
+          "n": 108,
+          "p10": 2,
+          "p50": 3,
+          "p90": 5,
+          "source": "Event calibration file (n=108)",
+          "why": "Not used as evidence: the file's camping proxy tag requires a music festival of >=3 days, so its day counts are circular. Default 3 kept."
+        }
+      ],
       "patches": [
         { "op": "option", "key": "wizard_camping", "value": true, "basis": "WORKBOOK", "why": "Camping on (K8 90% camp mix kept)" },
         { "op": "dept_mult", "dept": "site", "value": 1.25, "basis": "ASSUMPTION", "why": "Greenfield infrastructure (power distribution, roads, fencing): fixed site lines × 1.25" },

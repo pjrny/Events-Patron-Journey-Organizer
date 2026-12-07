@@ -88,6 +88,16 @@
       ledger.push({ label: et.short + ": " + (p.label || p.line || p.dept || p.anc || p.key || p.id), detail: p.why, basis: p.basis, source: "preset" });
     });
     (et.ledger || []).forEach((r) => ledger.push(Object.assign({ source: "preset" }, r)));
+    // Calibrated defaults (v1.6): one ledger row per CHANGED value, source = the calibration file + n.
+    (et.calibration || []).forEach((c) => {
+      if (!c.applied) return;
+      ledger.push({
+        label: et.short + ": default " + c.key + " " + c.old + " → " + c.new,
+        detail: c.why + " Sample P10/P50/P90 = " + [c.p10, c.p50, c.p90].map((v) => Number(v).toLocaleString("en-US")).join(" / ") + ".",
+        basis: "ASSUMPTION",
+        source: c.source,
+      });
+    });
 
     // ---- Lineup status → talent amount + MC talent σ ----
     const talentLine =
