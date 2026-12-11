@@ -302,3 +302,29 @@ export async function stripListingMails(env: Env, req: Request, b: { event_ids?:
   await audit(env, { action: "listing.mails_stripped", detail: { events: ev.length, mails: mails.length }, ip: clientIp(req) });
   return { ok: true, events: ev.length, mails_removed: mails.length };
 }
+
+// ---------------------------------------------------------------------------------------------
+// Targeted edits of existing claimable listings (dates / public description / name / subtitle).
+// Only events carrying the PJ-LISTING-ID marker on website 1; never touches note, publish state or blog.
+// ---------------------------------------------------------------------------------------------
+export async function editListings(env: Env, req: Request, b: { edits?: { event_id: number; vals: Record<string, unknown> }[] }) {
+  const edits = b.edits ?? [];
+  if (!Array.isArray(edits) || !edits.length || edits.length > 3) throw new HttpError(400, "edits[] (1-3)", "invalid_input");
+  const ALLOWED = new Set(["name", "subtitle", "date_begin", "date_end", "date_tz", "description"]);
+  const o = odoo(env); const out: any[] = [];
+  for (const e of edits) {
+    const id = Number(e?.event_id);
+    const vals = e?.vals ?? {};
+    if (!Number.isInteger(id) || id <= 23) throw new HttpError(400, "event_id must be an integer > 23", "invalid_input");
+    const bad = Object.keys(vals).filter((k) => !ALLOWED.has(k));
+    if (bad.length || !Object.keys(vals).length) throw new HttpError(400, `vals may only contain ${[...ALLOWED].join(", ")}`, "invalid_input");
+    for (const k of ["date_begin", "date_end"]) if (k in vals && !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(String(vals[k]))) throw new HttpError(400, `${k} must be 'YYYY-MM-DD HH:MM:SS' (UTC)`, "invalid_input");
+    const rows = await o.call<any[]>("event.event", "search_read", { domain: [["id", "=", id], ["note", "ilike", "PJ-LISTING-ID="], ["website_id", "=", LISTING_WEBSITE_ID]], fields: ["id", "name", "date_begin", "date_end"], context: { active_test: false } });
+    if (!rows.length) { out.push({ event_id: id, status: "skipped", reason: "not a website-1 listing" }); continue; }
+    await o.call("event.event", "write", { ids: [id], vals });
+    await audit(env, { action: "listing.edited", odooModel: "event.event", odooId: id, odooEventId: id, detail: { fields: Object.keys(vals), before: { name: rows[0].name, date_begin: rows[0].date_begin, date_end: rows[0].date_end } }, ip: clientIp(req) });
+    const after = (await o.call<any[]>("event.event", "read", { ids: [id], fields: ["id", "name", "subtitle", "date_begin", "date_end", "date_tz", "website_published", "website_url"] }))[0];
+    out.push({ event_id: id, status: "updated", after });
+  }
+  return { ok: true, results: out };
+}

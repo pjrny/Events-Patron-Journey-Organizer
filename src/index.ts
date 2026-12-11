@@ -34,7 +34,7 @@ import {
   readDraftBody, saveAnonymousDraft, saveOrganizerDraft, getOwnDraftPublic, createFromDraft, checkClaim, claimWithToken, linkDraftToAuthToken,
 } from "./drafts";
 import { sha256Hex } from "./crypto";
-import { upsertListings, archiveListingOrphans, publishListings, stripListingMails, resolveListingLookups, bulkCreateListings } from "./listings";
+import { upsertListings, archiveListingOrphans, publishListings, stripListingMails, resolveListingLookups, bulkCreateListings, editListings } from "./listings";
 import { createDrafts, testSend, sendNow, mailServers, blacklistEmails } from "./outreach";
 
 /** Only the public simulator embed on pjrny.com may POST /api/drafts cross-origin. */
@@ -363,6 +363,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
     if (method === "POST" && pathname === "/api/admin/listings/resolve") return json(await resolveListingLookups(env, req, await body(req)));
     if (method === "POST" && pathname === "/api/admin/listings/bulk-create") return json(await bulkCreateListings(env, req, await body(req)));
     if (method === "POST" && pathname === "/api/admin/listings/archive-orphans") return json(await archiveListingOrphans(env, req, await body(req)));
+    if (method === "POST" && pathname === "/api/admin/listings/edit") return json(await editListings(env, req, await body(req)));
 
     /** Create/refresh an organizer, link its Odoo contact, optionally set a PIN (body.pin or body.pin_from_env = "TEST_ORGANIZER_PIN"). */
     if (method === "POST" && pathname === "/api/admin/organizers") {
