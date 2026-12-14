@@ -16,7 +16,9 @@ import { ensureSchema, tableCounts, audit } from "./db";
 import { cachePut, cacheGet, cacheDel } from "./cache";
 import { resolveOdooKey, odoo, OdooError } from "./odoo";
 import { runReadProbe, runWriteProbe } from "./probe";
-import { listBlogs, upsertBlogPost, readBlogPost, publishBlogPost } from "./blog";
+import { listBlogs, upsertBlogPost, readBlogPost, publishBlogPost, createOrganizerBlog } from "./blog";
+import { upsertTool, publishTool, listTools, serveTool, toolsIndex, lintToolHtml } from "./tools";
+import { ensureToolsPage } from "./pages";
 import {
   requireOrganizer, authenticate, requestMagicLink, consumeMagicLink, pinLogin, sessionCookie, clearSessionCookie,
   revokeSession, assertSameOriginPost, setOrganizerPin, upsertOrganizer, normalizeEmail, getOrganizerByEmail, issueMagicToken, issueSignupToken, baseUrl, validatePin,
@@ -45,7 +47,7 @@ function draftCors(req: Request): Record<string, string> {
   return { "access-control-allow-origin": origin, vary: "Origin", "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "content-type", "access-control-max-age": "600" };
 }
 
-const VERSION = "0.7.1-listings-bulk";
+const VERSION = "0.8.0-organizer-tools";
 
 /** Talent + date-effects APIs may be called from tools embedded on pjrny.com (no cookies cross-origin). */
 function toolCors(req: Request): Record<string, string> {
@@ -73,7 +75,7 @@ async function body(req: Request): Promise<any> {
 const publicOrganizer = (o: any) => o && { id: o.id, email: o.email, display_name: o.display_name, odoo_partner_id: o.odoo_partner_id, odoo_user_id: o.odoo_user_id, role: o.role, tier: o.tier, active: o.active, pin_set: !!o.pin_hash };
 
 const READONLY_METHODS = new Set(["search_read", "read", "search_count", "fields_get"]);
-const READONLY_MODELS = /^(event\.[a-z.]+|mail\.mail|mail\.message|website|res\.partner|res\.users|res\.country(\.state)?|ir\.attachment|blog\.[a-z.]+|mailing\.[a-z.]+|link\.tracker(\.[a-z]+)?|mail\.blacklist|utm\.[a-z]+)$/;
+const READONLY_MODELS = /^(event\.[a-z.]+|mail\.mail|mail\.message|website|res\.partner|res\.users|res\.country(\.state)?|ir\.attachment|blog\.[a-z.]+|website\.page|mailing\.[a-z.]+|link\.tracker(\.[a-z]+)?|mail\.blacklist|utm\.[a-z]+)$/;
 
 async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const url = new URL(req.url);
@@ -150,6 +152,10 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
     }
     return html(claimPage(env, draftId, t, error), error && !draftId ? 400 : 200);
   }
+
+  // ---------- Organizer tools (public; published only, sandbox CSP) ----------
+  if (method === "GET" && (pathname === "/tools" || pathname === "/tools/")) return toolsIndex(env, url.origin);
+  if (method === "GET" && /^\/tools\/[a-z0-9-]+\/?$/.test(pathname)) return serveTool(env, pathname.slice(7).replace(/\/$/, ""), url.searchParams.get("k"));
 
   // ---------- RFID planner (public) ----------
   if (method === "GET" && (pathname === "/rfid" || pathname === "/rfid/")) return html(rfidPage());
@@ -348,6 +354,14 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
     if (method === "GET" && pathname === "/api/admin/blog/post") return json({ ok: true, ...(await readBlogPost(env, Number(url.searchParams.get("id")), url.searchParams.get("content") === "1")) });
     if (method === "POST" && pathname === "/api/admin/blog/post") return json(await upsertBlogPost(env, req, await body(req)));
     if (method === "POST" && pathname === "/api/admin/blog/publish") return json(await publishBlogPost(env, req, await body(req)));
+    if (method === "POST" && pathname === "/api/admin/blog/create-organizer-blog") return json(await createOrganizerBlog(env, req));
+    if (method === "POST" && pathname === "/api/admin/pages/tools") return json(await ensureToolsPage(env, req, await body(req)));
+
+    // Organizer tools (D1). Upload is always DRAFT; publishing is a separate explicit call.
+    if (method === "GET" && pathname === "/api/admin/tools") return json(await listTools(env));
+    if (method === "POST" && pathname === "/api/admin/tools/lint") return json({ ok: true, lint: lintToolHtml(String((await body(req))?.html ?? "")) });
+    if (method === "POST" && pathname === "/api/admin/tools/upsert") return json(await upsertTool(env, req, await body(req)));
+    if (method === "POST" && pathname === "/api/admin/tools/publish") return json(await publishTool(env, req, await body(req)));
 
     /** Outreach mailings (drafts / test / send), tightly scoped. See src/outreach.ts. */
     if (method === "POST" && pathname === "/api/admin/outreach/create-drafts") return json(await createDrafts(env, req, await body(req)));
