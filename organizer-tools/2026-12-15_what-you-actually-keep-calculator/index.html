@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What You Actually Keep — All-In Pricing Calculator | 2026-12-15</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+.wrap{max-width:900px;margin:0 auto;padding:24px 18px 40px}
+h1{font-size:30px;line-height:1.15;margin:6px 0 8px;color:#fff}
+.sub{color:#cbd5e1;font-size:16px;line-height:1.5}
+.card{background:#fff;color:#111827;border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+label{font-weight:700;display:block;margin:14px 0 6px}
+input[type=range]{width:100%}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:2px solid #e5e7eb;border-radius:999px;padding:8px 14px;cursor:pointer;background:#f9fafb;font-weight:700}
+.pill.active{background:#111827;color:#fff;border-color:#111827}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.box{border:1px solid #e5e7eb;border-radius:12px;padding:14px}
+.box h3{margin:0 0 8px;font-size:16px}
+.big{font-size:32px;font-weight:800}
+.muted{color:#6b7280;font-size:13px;line-height:1.5}
+.bar{height:18px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin:8px 0 4px}
+.bar>div{height:100%;background:#ef4444}
+.bar.green>div{background:#059669}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+td,th{padding:8px;border-bottom:1px solid #e5e7eb;text-align:left}
+td:last-child,th:last-child{text-align:right}
+.note{background:#fef3c7;border:1px solid #f59e0b;border-radius:12px;padding:14px;color:#111827;line-height:1.55}
+a{color:#2563eb}
+.cta{background:#059669;color:#fff;border-radius:12px;padding:16px;text-align:center;font-weight:800;font-size:18px}
+.cta a{color:#fff;text-decoration:underline}
+small{color:#94a3b8}
+</style></head>
+<body><div class="wrap">
+<p><small>PATRON JOURNEY • ORGANIZER TOOL • 2026-12-15 • PHILADELPHIA FOCUS</small></p>
+<h1>What you actually keep when fees eat your ticket price</h1>
+<p class="sub">The FTC Junk Fees Rule (effective May 12, 2025) now forces live-event sellers to show the total price up front. That did not make fees disappear — it made them visible. Move the slider. See who pays.</p>
+
+<div class="card">
+<label for="price">Ticket face price: <span id="priceLabel">$50.00</span></label>
+<input id="price" type="range" min="5" max="200" step="1" value="50">
+<label>Tickets in this order</label>
+<div class="pills" id="qtyPills"><button class="pill active" data-q="1">1 ticket</button><button class="pill" data-q="2">2 tickets</button><button class="pill" data-q="4">4 tickets</button><button class="pill" data-q="6">6 tickets</button></div>
+<label>Who pays the platform fees?</label>
+<div class="pills" id="whoPills"><button class="pill active" data-w="buyer">Buyer pays fees</button><button class="pill" data-w="org">Organizer absorbs fees</button></div>
+
+<div class="grid">
+<div class="box"><h3>Typical marketplace — Eventbrite-style</h3><div>Buyer pays per ticket</div><div class="big" id="ebBuyer">$—</div><div class="bar"><div id="ebBuyerBar"></div></div><div>Organizer keeps per ticket</div><div class="big" id="ebKeep">$—</div><div class="muted" id="ebNote"></div></div>
+<div class="box" style="border-color:#059669"><h3>PJRNY — free organizer ticketing</h3><div>Buyer pays per ticket</div><div class="big" id="pjBuyer">$—</div><div class="bar green"><div id="pjBuyerBar"></div></div><div>Organizer keeps per ticket</div><div class="big" id="pjKeep">$—</div><div class="muted">No service fee. No per-ticket fee. No processing markup in this comparison. Registration, staff, emails, notifications, door scan-in included free.</div></div>
+</div>
+
+<table><tr><th>Breakdown (per ticket)</th><th>Marketplace</th><th>PJRNY</th></tr>
+<tr><td>Face price</td><td id="tFace">—</td><td id="tFace2">—</td></tr>
+<tr><td>Service fee — 3.7% + $1.79</td><td id="tService">—</td><td>$0.00</td></tr>
+<tr><td>Payment processing — 2.9% of face + service</td><td id="tProc">—</td><td>$0.00</td></tr>
+<tr><td><b>Total fees per ticket</b></td><td id="tFees"><b>—</b></td><td><b>$0.00</b></td></tr>
+<tr><td><b>Order total (<span id="tQty">1</span> ticket<span id="tQtyS"></span>)</b></td><td id="tOrder"><b>—</b></td><td id="tOrder2"><b>—</b></td></tr></table>
+
+<div class="note" id="takeaway" style="margin-top:16px"></div>
+<p class="muted">Fee math shown for illustration using publicly listed Eventbrite-style rates (3.7% + $1.79 service fee per ticket, plus 2.9% payment processing). Your actual contract may differ. Taxes excluded. This is not legal advice.</p>
+</div>
+
+<div class="card"><h2 style="margin-top:0">Why Philadelphia organizers should care right now</h2>
+<ul style="line-height:1.6"><li><b>FTC Junk Fees Rule:</b> since May 12, 2025, live-event sellers must disclose the total price — including mandatory fees — up front, more prominently than any other price.</li>
+<li><b>Pennsylvania resale law (4 P.S. §§ 201–215):</b> licensed in-person resale is capped at the greater of 25% over face or $5, with an internet-resale exception tied to a Pennsylvania presence and a refund guarantee. Philadelphia has its own broker carve-out.</li>
+<li><b>Pennsylvania HB 1658 (2023–24 session):</b> proposed a ban on speculative ticketing — a reseller could not advertise or sell a ticket unless they had possession / constructive possession or a written contract to obtain it. That is the direction of travel: prove you have the ticket.</li>
+<li><b>What wins now:</b> one honest price, proof you control inventory, and a check-in list you own. Fees that surprise buyers at checkout are now both a legal risk and a conversion killer.</li></ul>
+<h3>Do this today (5 minutes)</h3><ol style="line-height:1.7"><li>Publish ONE all-in price everywhere — site, social, flyer. No “+ fees at checkout.”</li><li>Put “No hidden fees” next to the price. Screenshot your checkout as proof.</li><li>Export your attendee list before show day. Never let a marketplace be the only copy.</li><li>Test door scan-in with 2 phones + 1 backup list. The door is where trust is won or lost.</li></ol></div>
+
+<div class="cta">Sign up at <a href="https://www.pjrny.com/organizers?utm_source=patronjourney&utm_medium=organizer_post&utm_campaign=2026-12-15_philadelphia_all_in_pricing">PJRNY.com/organizers</a> for a free event — manage attendees with registration, staff, emails, notifications, image details, scan people in, register at door, all free.</div>
+<p><small>Sources: FTC Rule on Unfair or Deceptive Fees, 16 C.F.R. Part 464, effective May 12, 2025; Pennsylvania 4 P.S. §§ 201–215; PA HB 1658 (2023–24). Fee rates are illustrative Eventbrite-style published rates.</small></p>
+</div>
+<script>
+let price=50, qty=1, who='buyer';
+const fmt=n=>'$'+n.toFixed(2);
+function calc(){
+ price=+document.getElementById('price').value;
+ document.getElementById('priceLabel').textContent=fmt(price);
+ const service=price*0.037+1.79;
+ const proc=(price+service)*0.029;
+ const fees=service+proc;
+ const ebBuyer=price+fees;
+ const ebKeep= who==='buyer'? price : price-fees;
+ const pjBuyer=price, pjKeep=price;
+ document.getElementById('ebBuyer').textContent=fmt(ebBuyer);
+ document.getElementById('ebKeep').textContent=fmt(ebKeep);
+ document.getElementById('pjBuyer').textContent=fmt(pjBuyer);
+ document.getElementById('pjKeep').textContent=fmt(pjKeep);
+ document.getElementById('tFace').textContent=fmt(price);
+ document.getElementById('tFace2').textContent=fmt(price);
+ document.getElementById('tService').textContent=fmt(service);
+ document.getElementById('tProc').textContent=fmt(proc);
+ document.getElementById('tFees').innerHTML='<b>'+fmt(fees)+'</b>';
+ document.getElementById('tQty').textContent=qty;
+ document.getElementById('tQtyS').textContent=qty>1?'s':'';
+ document.getElementById('tOrder').innerHTML='<b>'+fmt(ebBuyer*qty)+'</b>';
+ document.getElementById('tOrder2').innerHTML='<b>'+fmt(pjBuyer*qty)+'</b>';
+ const max=Math.max(ebBuyer,pjBuyer,1);
+ document.getElementById('ebBuyerBar').style.width=(ebBuyer/max*100)+'%';
+ document.getElementById('pjBuyerBar').style.width=(pjBuyer/max*100)+'%';
+ const lossPer100 = who==='buyer' ? fees*100 : fees*100;
+ const whoText = who==='buyer' ? 'Buyers pay an extra '+fmt(fees*100)+' in fees per 100 tickets — and blame you at checkout.' : 'You lose '+fmt(fees*100)+' per 100 tickets to fees — '+fmt(fees)+' per ticket that never reaches your show.';
+ document.getElementById('ebNote').textContent = who==='buyer' ? 'You keep face price, but buyers see a higher price.' : 'You absorb all fees, so you keep less than face.';
+ document.getElementById('takeaway').innerHTML='<b>Takeaway at $'+price.toFixed(0)+' × '+qty+' ticket(s):</b> '+whoText+' With PJRNY free ticketing, that '+fmt(fees*100)+' per 100 tickets stays with the buyer or with you — not a platform. Publish the all-in price. Own the list.';
+}
+document.getElementById('price').addEventListener('input',calc);
+document.querySelectorAll('#qtyPills .pill').forEach(b=>b.onclick=()=>{document.querySelectorAll('#qtyPills .pill').forEach(x=>x.classList.remove('active'));b.classList.add('active');qty=+b.dataset.q;calc();});
+document.querySelectorAll('#whoPills .pill').forEach(b=>b.onclick=()=>{document.querySelectorAll('#whoPills .pill').forEach(x=>x.classList.remove('active'));b.classList.add('active');who=b.dataset.w;calc();});
+calc();
+</script></body></html>
