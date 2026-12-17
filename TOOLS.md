@@ -17,7 +17,7 @@ Single list of every tool available to organizers. Updated every time a tool is 
 4. The forecaster pipeline reviews proposals, adds accepted tools as a new row here, in TOOLS.md and in the Register 'Organizer tools' tab. Oscar decides what gets published or merged.
 5. Never include personal names, emails, phone numbers or keys.
 
-## Tools (26)
+## Tools (27)
 
 | # | Tool | Date added | Group | What it does / who it's for | Live link | GitHub |
 |---|---|---|---|---|---|---|
@@ -47,5 +47,6 @@ Single list of every tool available to organizers. Updated every time a tool is 
 | 24 | What You Actually Keep — All-In Pricing Calculator | 2026-12-15 | Organizer tool (/tools) | Ticket price slider, order size and buyer-pays vs organizer-absorbs, comparing marketplace fees with PJRNY free ticketing per ticket and per order. For organizers pricing tickets. | https://events-patronjourney.message-0ad.workers.dev/tools/2026-12-15-what-you-actually-keep-all-in-pricing-calculator (listed on https://www.pjrny.com/tools) | https://github.com/pjrny/Events-Patron-Journey-Organizer/tree/organizer-tools/inventory/organizer-tools/2026-12-15_what-you-actually-keep-calculator/ |
 | 25 | Patron Journey (Attendee Experience) map | on /apps (date not recorded) | pjrny.com/apps — event-related | Maps the attendee journey from discovery to after the event, with activities, pain points and planner actions per stage. For organizers improving the attendee experience. | https://www.pjrny.com/the-patron-journey-ax | not in a repo found |
 | 26 | Marketing Audit & Forecast Sim | on /apps (date not recorded) | pjrny.com/apps — event-related | Marketing sales-channel audit and forecast simulator. For organizers and marketers planning promotion channels. | https://www.pjrny.com/marketing-sim-forecast | not in a repo found |
+| 27 | CA Ghost Ticket Proof Checker (AB 1349) + All-In Price & Fee Calculator | 2026-12-16 | Organizer tool (/tools) | Three checkboxes (possess, contract, venue authorization) tell you whether you may list a ticket in California under AB 1349 (in effect Jan 1, 2027) and what proof to save. A fee slider shows the all-in price and marketplace fees vs PJRNY. For California organizers and resellers. Overlaps #23 and #24. | not live yet (not on /tools, checked 2026-12-16) | https://github.com/pjrny/Events-Patron-Journey-Organizer/tree/main/organizer-tools/2026-12-16_ca-ghost-ticket-proof-checker/ |
 
 Mirror of the Project Brief section "Tool catalog" and the Register tab "Organizer tools".
