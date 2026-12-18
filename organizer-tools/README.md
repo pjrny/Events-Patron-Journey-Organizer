@@ -16,7 +16,7 @@ Why this repo: \`Events-Patron-Journey-Organizer\` is the organizer platform. It
 | 2026-12-17 | [2026-12-17_austin-race-director-all-in-entry-checker](2026-12-17_austin-race-director-all-in-entry-checker/) | Austin Race Director — All-In Entry Checker | Entry fee ($10–$200) and platform fee ($0–$20) sliders with "Old drip" vs "SB 42 All-In" toggle; $30 budget sweet-spot indicator (Eventbrite Social Study 2026: coffee + running +233% US, 68% cap at $30); PikaTimer (GPLv3) race-director checklist | OK. Works (4.1 KB, plain JS). Clean interactive sliders and $30 sweet-spot alert. No legal disclaimer; cites Texas SB 42 (filed Nov 9, 2026) and FTC all-in rule | Independent organizer page (small sporting / race directors) | Closely overlaps the 2026-12-13 Texas SB 42 All-In Check (same drip vs all-in toggle); adds race-director $30 sweet-spot threshold and PikaTimer mention | Not published (checked 2026-12-17) |
 
 Existing tools/apps pages:
-- Worker \`/tools\`: https://events-patronjourney.message-0ad.workers.dev/tools lists the 2026-12-13 through 2026-12-17 tools (checked 2026-12-17).
+- Worker \`/tools\`: https://events-patronjourney.message-0ad.workers.dev/tools lists the 2026-12-13 through 2026-12-16 tools; the 2026-12-17 tool is not published yet (checked 2026-12-17).
 - pjrny.com/tools: https://www.pjrny.com/tools ("Free tools for event organizers"; embeds the Worker list).
 - pjrny.com/apps: https://www.pjrny.com/apps, which serves the Template Library (Event Bible and planning templates).
 - Forecaster tools: /forecaster, /weather, /competitors, /talent, /rfid on the Worker.
