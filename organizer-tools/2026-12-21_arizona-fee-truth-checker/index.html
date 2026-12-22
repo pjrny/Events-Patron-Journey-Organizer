@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arizona Fee Truth Checker — All-In Pricing + 200-Foot + Bot Check</title>
+<style>
+:root{--bg:#fff8ec;--ink:#1a1a1a;--accent:#d43d2a;--teal:#0e7a6b;--gold:#ffb703;--card:#fff;--line:#e8ddd0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 18px 40px}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--accent)}
+h1{font-size:42px;line-height:1.02;margin:8px 0 8px}h1 span{color:var(--teal)}
+.lede{font-size:18px;line-height:1.5;max-width:820px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:20px}@media(max-width:820px){.grid{grid-template-columns:1fr}h1{font-size:34px}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 0 #f0e2cc}
+.card h2{margin:0 0 6px;font-size:20px}.muted{color:#666;font-size:14px;line-height:1.5}
+label{display:block;font-weight:700;margin:16px 0 6px}input[type=range]{width:100%}input[type=number],select{width:100%;padding:11px;border:2px solid #222;border-radius:10px;font-size:16px;font-weight:700}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pill{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:800;font-size:13px}.ok{background:#d9f2e8}.warn{background:#ffe8a3}.bad{background:#ffd6d0}
+.big{font-size:46px;font-weight:900;line-height:1;margin:10px 0}.big small{font-size:16px;color:#666}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:9px 8px;border-bottom:1px solid #eee;text-align:left;font-size:15px}td:last-child,th:last-child{text-align:right;font-weight:800}
+.check{border:1px solid #eee;border-radius:12px;padding:12px;margin-top:10px}.check b{display:block}
+.btn{display:inline-block;background:#111;color:#fff;padding:12px 16px;border-radius:999px;font-weight:800;text-decoration:none;margin-top:12px}
+.note{font-size:13px;color:#555;line-height:1.5}.cta{background:#111;color:#fff;border-radius:18px;padding:20px;margin-top:18px}.cta a{color:var(--gold);font-weight:800}
+.kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}.kpi{background:#fff7e6;border-radius:14px;padding:12px}.kpi b{font-size:22px;display:block}
+@media(max-width:600px){.kpis{grid-template-columns:1fr}}
+</style></head>
+<body><div class="wrap">
+<div class="eyebrow">Phoenix • Jan 2–3, 2027 • For organizers</div>
+<h1>Arizona Fee Truth Checker<br><span>Show the real price. Keep the real money.</span></h1>
+<p class="lede">Arizona taxes your mandatory fee like it <b>is</b> the price — <i>Arizona Cardinals v. ADOR</i> held a mandatory Facility Use Fee is gross income for Transaction Privilege Tax. The FTC Junk Fees Rule (in effect May 12, 2025) says you must <b>show</b> that total first. Arizona has <b>not</b> passed a statewide all-in display law (HB 2299 was filed, read a second time Jan. 2026, did not pass). So: the taxman counts the fee, the feds want it up front, and Arizona law still lets drip-pricing hide it. This tool fixes that in 30 seconds.</p>
+
+<div class="grid">
+<div class="card">
+<h2>1 — Your ticket</h2>
+<p class="muted">Move the sliders. Watch the buyer price, the taxable base, and what you keep — under Eventbrite-style fees vs. Pretix vs. PJRNY free.</p>
+<label>Base ticket price: $<span id="baseVal">30</span></label><input id="base" type="range" min="0" max="150" step="1" value="30">
+<label>Service fee per ticket: $<span id="svcVal">3.00</span></label><input id="svc" type="range" min="0" max="20" step="0.25" value="3">
+<label>Facility / venue fee per ticket: $<span id="facVal">2.00</span></label><input id="fac" type="range" min="0" max="20" step="0.25" value="2">
+<div class="row"><div><label>Tickets sold</label><input id="qty" type="number" value="200"></div><div><label>Arizona TPT + city rate %</label><input id="tpt" type="number" value="8.6" step="0.1"></div></div>
+<label>How do you show the price today?</label><select id="display"><option value="drip">Drip: show base only, fees at checkout</option><option value="allin" selected>All-in: show total first</option></select>
+<label>Platform</label><select id="platform"><option value="eventbrite">Eventbrite-style: 3.7% + $1.79 + 2.9% processing</option><option value="pretix">Pretix Hosted: 2.5% capped at €15 (~$16)</option><option value="pjrny">PJRNY / Patron Journey: $0 platform fee</option></select>
+<div class="check"><b>Quick compliance checks</b>
+<label style="font-weight:600"><input type="checkbox" id="bot" checked> I block bots / multi-account / queue-jumping (A.R.S. § 44-7202)</label>
+<label style="font-weight:600"><input type="checkbox" id="ghost" checked> I never sell a ticket I don't have / no double-selling (HB 2194)</label>
+<label style="font-weight:600"><input type="checkbox" id="seat" checked> I show row + section before sale</label>
+<label style="font-weight:600"><input type="checkbox" id="near"> I have resellers within 200 ft of the entrance (A.R.S. § 13-3718 — cap = face value + tax/fees)</label>
+</div>
+</div>
+
+<div>
+<div class="card">
+<div><span class="pill ok" id="verdictPill">✓ FTC-style: total-first</span> <span class="pill warn" id="azPill">Arizona: fee is taxable</span></div>
+<div class="big">$<span id="total">35.00</span> <small>all-in per ticket</small></div>
+<p class="muted" id="buyerLine">Buyer sees $35.00 first. No surprise at checkout.</p>
+<table><tr><td>Base</td><td id="tBase">$30.00</td></tr><tr><td>Service fee</td><td id="tSvc">$3.00</td></tr><tr><td>Facility fee</td><td id="tFac">$2.00</td></tr><tr><td><b>All-in price</b></td><td id="tTotal">$35.00</td></tr><tr><td>Platform cost / ticket</td><td id="tPlat">$3.77</td></tr><tr><td>You keep / ticket (before TPT)</td><td id="tKeep">$31.23</td></tr><tr><td>TPT on mandatory fees (est.)</td><td id="tTax">$0.43</td></tr></table>
+<div class="kpis"><div class="kpi">Gross (200 tix)<b id="kGross">$7,000</b></div><div class="kpi">Platform cost<b id="kPlat">$754</b></div><div class="kpi">You keep<b id="kKeep">$6,246</b></div></div>
+<p class="note" id="warnBox" style="margin-top:12px"></p>
+</div>
+<div class="card" style="margin-top:14px"><h2>Why this matters in Arizona</h2>
+<p class="muted"><b>55%</b> of attendees in Eventbrite's Social Study 2026 say affordability is "very important." <b>48%</b> prefer bundled pricing. <b>68%</b> won't spend more than $30 on budget-friendly events. A $30 ticket is the sweet spot. Early-bird lands with Millennials, group discounts with Gen Z. If your $30 ticket becomes $38 at checkout, you didn't lose to price — you lost to surprise.</p>
+<p class="muted"><b>The Arizona trap:</b> Within 200 ft of a venue entrance/parking, resale above face value + tax/fees is unlawful. 201 ft away or online, there is no statewide cap. Bots, speculative tickets (selling what you don't have), and double-selling are banned statewide. Your own checkout is the one place you fully control — make it total-first.</p>
+<a class="btn" href="https://github.com/pretix/pretix" target="_blank" rel="noopener">See Pretix on GitHub →</a>
+<p class="note">Pretix: open-source (AGPLv3), Python/Django. Self-host free, or Hosted at 2.5% capped. Custom shop, vouchers, waiting list, pretixSCAN check-in app, POS, REST API. Use it to set all-in pricing, voucher codes, and offline scan-in — then mirror the same discipline on PJRNY.</p>
+</div>
+</div>
+</div>
+
+<div class="cta"><h2 style="margin:0">Stop paying to confuse your buyers.</h2><p>List it free on Patron Journey — registration, staff, emails, notifications, image details, scan-in at the door, register at door. All free.</p><p><a href="https://www.pjrny.com/organizers?utm_source=blog&utm_medium=phoenix-jan-2-3&utm_campaign=organizer-post">Sign up at PJRNY.com/organizers →</a></p><p class="note" style="color:#ccc">Sources: FTC Rule on Unfair or Deceptive Fees, 16 C.F.R. Part 464, effective May 12, 2025 • A.R.S. § 44-7202 (bots), HB 2194 / A.R.S. Title 44 Ch. 41 (speculative / double-selling / seat disclosure), A.R.S. § 13-3718 (200-ft resale cap) • Arizona Cardinals Football Club v. ADOR, No. 1 CA-TX 24-0003 (Facility Use Fee = gross income for TPT) • Arizona HB 2299 junk-fee / price-tag bill: filed, read second time Jan. 2026, did not pass • Eventbrite Social Study 2026 (n=4,051, ages 18–35, US & UK, July 11–16, 2025). Estimates only — confirm TPT rate with your city / ADOR. Not legal or tax advice.</p></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function fmt(n){return '$'+n.toFixed(2)}
+function calc(){
+ const base=+ $('base').value, svc=+ $('svc').value, fac=+ $('fac').value, qty=+ $('qty').value||0, tpt=+ $('tpt').value||0;
+ $('baseVal').textContent=base.toFixed(0); $('svcVal').textContent=svc.toFixed(2); $('facVal').textContent=fac.toFixed(2);
+ const total=base+svc+fac; $('total').textContent=total.toFixed(2);
+ $('tBase').textContent=fmt(base); $('tSvc').textContent=fmt(svc); $('tFac').textContent=fmt(fac); $('tTotal').textContent=fmt(total);
+ let plat=0; if($('platform').value==='eventbrite') plat=total*0.037+1.79+total*0.029; if($('platform').value==='pretix') plat=Math.min(total*0.025,16); if($('platform').value==='pjrny') plat=0;
+ $('tPlat').textContent=fmt(plat); $('tKeep').textContent=fmt(total-plat);
+ const tax=(svc+fac)*(tpt/100); $('tTax').textContent=fmt(tax);
+ $('kGross').textContent=fmt(total*qty); $('kPlat').textContent=fmt(plat*qty); $('kKeep').textContent=fmt((total-plat)*qty);
+ const drip=$('display').value==='drip';
+ $('verdictPill').textContent=drip?'⚠ Drip pricing: risky under FTC rule':'✓ FTC-style: total-first';
+ $('verdictPill').className='pill '+(drip?'bad':'ok');
+ $('buyerLine').textContent=drip?('Buyer first sees $'+base.toFixed(2)+', then gets hit with $'+(svc+fac).toFixed(2)+' in fees. That is the surprise that kills trust.'):'Buyer sees $'+total.toFixed(2)+' first. No surprise at checkout.';
+ let warns=[];
+ if(!$('bot').checked) warns.push('Bot protection OFF — Arizona bans bots that break limits / queues (A.R.S. § 44-7202).');
+ if(!$('ghost').checked) warns.push('Ghost-ticket risk — Arizona bans selling tickets you do not have and double-selling.');
+ if(!$('seat').checked) warns.push('Seat disclosure OFF — resellers must disclose row + section before sale.');
+ if($('near').checked) warns.push('200-FT RULE: within 200 ft of entrance/parking, resale above face value + tax/fees is unlawful (A.R.S. § 13-3718). Tell resellers, or ban curb resale in your terms.');
+ if(total>30) warns.push('Price check: $'+total.toFixed(2)+' is above the $30 budget-friendly sweet spot from Eventbrite 2026 — add an early-bird or group tier at / under $30 if you can.');
+ $('warnBox').innerHTML=warns.length?warns.map(w=>'• '+w+'<br>').join(''):'All checks green. Publish the all-in price everywhere — site, social bio, flyer, and checkout.';
+}
+['base','svc','fac','qty','tpt','display','platform','bot','ghost','seat','near'].forEach(id=>$(id).addEventListener('input',calc)); calc();
+</script></body></html>
