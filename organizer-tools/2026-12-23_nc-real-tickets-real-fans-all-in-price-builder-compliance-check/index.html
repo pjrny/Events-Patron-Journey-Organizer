@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NC Real Tickets, Real Fans — All-In Price Builder + Compliance Check</title>
+<style>
+:root{--bg:#0f172a;--card:#ffffff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--green:#15803d;--red:#b91c1c;--amber:#b45309;--blue:#1d4ed8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#f1f5f9;color:var(--ink)}
+header{background:var(--bg);color:#fff;padding:28px 20px}header h1{margin:0 0 8px;font-size:30px;line-height:1.15}header p{margin:0;opacity:.85;max-width:900px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+h2{margin:0 0 10px;font-size:20px}h3{margin:18px 0 8px;font-size:16px}.mut{color:var(--mut);font-size:14px}
+label{font-weight:700;font-size:14px;display:flex;justify-content:space-between;margin:14px 0 6px}input[type=range]{width:100%}input[type=number],select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:16px}
+.big{font-size:42px;font-weight:900;line-height:1}.pill{display:inline-block;padding:5px 10px;border-radius:999px;font-weight:800;font-size:13px}.ok{background:#dcfce7;color:var(--green)}.bad{background:#fee2e2;color:var(--red)}.warn{background:#fef3c7;color:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:8px 0;border-top:1px solid var(--line)}td:last-child{text-align:right;font-weight:700}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)} .check input{margin-top:4px;transform:scale(1.25)}
+.note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px;font-size:14px}code{background:#f1f5f9;padding:2px 6px;border-radius:5px}
+button{background:var(--blue);color:#fff;border:0;padding:12px 16px;border-radius:10px;font-weight:800;cursor:pointer;width:100%;font-size:16px}
+.small{font-size:13px;color:var(--mut)}footer{padding:10px 20px 30px;color:var(--mut);font-size:13px;max-width:1080px;margin:auto}
+</style></head><body>
+<header><h1>NC Real Tickets, Real Fans — All-In Price Builder</h1><p>North Carolina now requires the full price, fees included, from the start. Build a compliant all-in price, run the resale / speculative / bot checklist, and see the penalty exposure before you publish.</p><p style="margin-top:10px"><b>Law:</b> N.C. Gen. Stat. §§ 75-151 to -157 (S.L. 2026-41, Sec. 5.8) · Effective Oct. 1, 2026 · Applies to sporting games, concerts, and other live entertainment in NC sold to the public.</p></header>
+<div class="wrap"><div class="grid">
+<div class="card"><h2>1 · Build the all-in price</h2><p class="mut">What the buyer sees first must be the total. No drip fees at checkout.</p>
+<label><span>Base ticket</span><span>$<span id="baseV">25.00</span></span></label><input id="base" type="range" min="0" max="200" step="0.50" value="25">
+<label><span>Service fee (per ticket)</span><span>$<span id="svcV">3.50</span></span></label><input id="svc" type="range" min="0" max="40" step="0.25" value="3.50">
+<label><span>Facility / venue fee (per ticket)</span><span>$<span id="facV">2.00</span></span></label><input id="fac" type="range" min="0" max="30" step="0.25" value="2">
+<label><span>Processing % (on base + fees)</span><span><span id="pctV">2.9</span>%</span></label><input id="pct" type="range" min="0" max="10" step="0.1" value="2.9">
+<label><span>Fixed processing (per order)</span><span>$<span id="fixV">1.79</span></span></label><input id="fix" type="range" min="0" max="10" step="0.05" value="1.79">
+<label><span>Tickets in this order</span><span><span id="qtyV">2</span></span></label><input id="qty" type="range" min="1" max="10" step="1" value="2">
+<h3>What to publish</h3><table><tr><td>Base × qty</td><td id="tBase">$50.00</td></tr><tr><td>Service + facility</td><td id="tFees">$11.00</td></tr><tr><td>Processing</td><td id="tProc">$3.55</td></tr><tr><td><b>All-in total (publish this first)</b></td><td id="tTotal"><b>$64.55</b></td></tr><tr><td>All-in per ticket</td><td id="tPer">$32.28</td></tr></table>
+<div class="note" style="margin-top:14px"><b>Copy-ready line:</b> <span id="copyLine">2 tickets — $64.55 total, all fees included. $32.28 per ticket.</span><br><span class="small">In NC, that total — not $25 — is the price that must be disclosed at first display.</span></div>
+<h3>Hidden-fee vs all-in</h3><p class="mut">Same order, two checkouts. Buyers trust the second one.</p><table><tr><td>Checkout A: “$25” then fees at the end</td><td id="hidden">$64.55 surprise</td></tr><tr><td>Checkout B: All-in from the first screen</td><td style="color:var(--green)">$64.55, no surprise</td></tr></table>
+</div>
+<div><div class="card"><h2>2 · Compliance checklist</h2><p class="mut">Tick what is true. One “No” on a must-have = do not publish yet.</p>
+<div class="check"><input type="checkbox" id="c1" checked><label style="margin:0;font-weight:600">All-in price shown at first display, fees included</label></div>
+<div class="check"><input type="checkbox" id="c2" checked><label style="margin:0;font-weight:600">Seat row + section (or GA area) disclosed</label></div>
+<div class="check"><input type="checkbox" id="c3" checked><label style="margin:0;font-weight:600">Clearly labeled: original sale OR resale</label></div>
+<div class="check"><input type="checkbox" id="c4"><label style="margin:0;font-weight:600">If resale: active link + website to the original issuer, so buyers can check if face-value tickets remain</label></div>
+<div class="check"><input type="checkbox" id="c5"><label style="margin:0;font-weight:600">I actually possess every ticket I am listing (no speculative listings)</label></div>
+<div class="check"><input type="checkbox" id="c6"><label style="margin:0;font-weight:600">No duplicate sale of the same ticket / barcode</label></div>
+<div class="check"><input type="checkbox" id="c7"><label style="margin:0;font-weight:600">No bots, no multi-IP / multi-account / multi-email buying to beat limits, queues, presale codes, or access control</label></div>
+<div class="check"><input type="checkbox" id="c8"><label style="margin:0;font-weight:600">No use of an artist / venue / organizer name, logo, or branding without permission, and no look-alike page implying affiliation</label></div>
+<div style="margin-top:12px"><span id="verdict" class="pill warn">Needs work — finish the unchecked must-haves</span><p class="small" id="verdictText" style="margin:8px 0 0">Resale, possession, duplicate-sale, bot, and branding checks are the ones organizers miss most.</p></div></div>
+<div class="card" style="margin-top:18px"><h2>3 · Penalty exposure estimator</h2><p class="mut">Illustrative math from the statute — not legal advice.</p>
+<label>Tickets in violation</label><input type="number" id="badTickets" value="10" min="0">
+<label>Days violation continued</label><input type="number" id="badDays" value="1" min="0">
+<label><span>Willful violation?</span></label><select id="willful"><option value="0">No / not sure</option><option value="1">Yes — willful</option></select>
+<p>Base penalty: up to <b>$15,000 per day</b> + per ticket the greater of <b>$1,000 or 5× total ticket price</b>. Willful adds <b>$10,000 per ticket</b>.</p>
+<div class="big" id="exposure">$25,000</div><p class="mut" id="exposureDetail">Example only. NC AG enforces; violations are unfair trade practices.</p>
+<button onclick="copyChecklist()">Copy my compliance checklist</button><p class="small" id="copied" style="display:none;color:var(--green)">Copied — paste it into your listing QA doc.</p>
+</div></div></div>
+<div class="card" style="margin-top:18px"><h2>How to use this with a real ticketing platform</h2><p><b>1.</b> Set your platform to show the all-in total on the first screen — if it cannot, change the template or the platform. <b>2.</b> Publish one price per ticket type; put bundles (ticket + merch / drink / parking) as a separate all-in bundle price, not a surprise add-on. <b>3.</b> For resale, add the original-issuer link on every resale page, not just in the footer. <b>4.</b> Hold inventory before you list it; never list a ticket you do not possess. <b>5.</b> Keep one barcode = one sale; lock the barcode on transfer. <b>6.</b> Keep a screenshot of the first-display price for every on-sale.</p><p class="mut">A good open-source starting point for organizers who want to control the checkout themselves: <b>Hi.Events</b> — open source under AGPL-3.0, self-host free, Cloud 1.25% + $0.60 per paid ticket, free for free events. Use it to own the price display, promo codes, check-in, and payouts to your own Stripe account.</p><p class="small">Sources: NC General Assembly S.L. 2026-41 Sec. 5.8 analysis; Wake Forest Law Review, “Real Tickets, Real Fans” (Nov. 23, 2026); Eventbrite Social Study 2026; Hi.Events pricing pages. This tool is general information, not legal advice.</p></div></div>
+<footer>Built for organizers — Charlotte, NC · Target weekend Sat–Sun Jan 2–3, 2027 · Sign up at PJRNY.com/organizers for a free event.</footer>
+<script>
+const $=id=>document.getElementById(id); const money=n=>'$'+n.toFixed(2);
+function calc(){let b=parseFloat($('base').value),s=parseFloat($('svc').value),f=parseFloat($('fac').value),p=parseFloat($('pct').value)/100,fx=parseFloat($('fix').value),q=parseInt($('qty').value);
+$('baseV').textContent=b.toFixed(2);$('svcV').textContent=s.toFixed(2);$('facV').textContent=f.toFixed(2);$('pctV').textContent=(p*100).toFixed(1);$('fixV').textContent=fx.toFixed(2);$('qtyV').textContent=q;
+let base=b*q, fees=(s+f)*q, proc=(base+fees)*p+fx, total=base+fees+proc;
+$('tBase').textContent=money(base);$('tFees').textContent=money(fees);$('tProc').textContent=money(proc);$('tTotal').textContent=money(total);$('tPer').textContent=money(total/q);$('hidden').textContent=money(total)+' surprise';$('copyLine').textContent=q+' tickets — '+money(total)+' total, all fees included. '+money(total/q)+' per ticket.';
+let per=total/q; let tickets=parseFloat($('badTickets').value||0), days=parseFloat($('badDays').value||0), will=$('willful').value==='1';
+let exp=15000*days + tickets*Math.max(1000,5*per) + (will?10000*tickets:0);
+$('exposure').textContent=money(exp);$('exposureDetail').textContent='At '+money(per)+' per ticket × '+tickets+' tickets × '+days+' day(s)'+(will?' + willful $10,000/ticket':'')+'. Example only.';
+let must=['c1','c2','c3','c5','c6','c7','c8']; let done=must.every(id=>$(id).checked); let resale=$('c4').checked;
+$('verdict').textContent=done?'Ready to publish — keep proof of first-display price':(resale?'Almost — finish the unchecked must-haves':'Needs work — finish the unchecked must-haves');
+$('verdict').className='pill '+(done?'ok':'warn');$('verdictText').textContent=done?'Resale listings still need the original-issuer link (check 4).':'Resale, possession, duplicate-sale, bot, and branding checks are the ones organizers miss most.';}
+['base','svc','fac','pct','fix','qty','badTickets','badDays','willful'].forEach(id=>$(id).addEventListener('input',calc));
+['c1','c2','c3','c4','c5','c6','c7','c8'].forEach(id=>$(id).addEventListener('change',calc));
+function copyChecklist(){let lines=['NC Real Tickets, Real Fans — listing QA','All-in price at first display: '+($('c1').checked?'YES':'NO'),'Seat row/section or GA: '+($('c2').checked?'YES':'NO'),'Original vs resale labeled: '+($('c3').checked?'YES':'NO'),'Resale issuer link: '+($('c4').checked?'YES':'NO'),'Possess every listed ticket: '+($('c5').checked?'YES':'NO'),'No duplicate sale: '+($('c6').checked?'YES':'NO'),'No bots / limit evasion: '+($('c7').checked?'YES':'NO'),'No unauthorized branding: '+($('c8').checked?'YES':'NO'),'All-in total from builder: '+$('copyLine').textContent]; navigator.clipboard.writeText(lines.join('\n')).then(()=>{$('copied').style.display='block';});}
+calc();
+</script></body></html>
