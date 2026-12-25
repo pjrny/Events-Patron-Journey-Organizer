@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First Weekend Under AB 1349 — All-In Pricing + Ghost-Ticket Risk Calculator</title>
+<style>
+:root{--ink:#14181f;--mut:#5a6472;--bg:#f6f4ef;--card:#fff;--accent:#c2410c;--teal:#0f766e;--line:#e5e0d5}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 40px}
+.kicker{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:800}
+h1{font-size:34px;line-height:1.08;margin:8px 0 8px}h2{font-size:20px;margin:26px 0 8px}
+p{line-height:1.6;color:#2a2f37}.small{font-size:13px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 6px 24px rgba(0,0,0,.05)}
+label{display:block;font-weight:700;margin:18px 0 6px}.row{display:flex;justify-content:space-between;align-items:baseline}
+.out{font-size:28px;font-weight:900}.pill{display:inline-block;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.pill.allin{background:#dcfce7;color:#166534}.pill.drip{background:#fee2e2;color:#991b1b}
+input[type=range]{width:100%}select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:28px}}
+.stat{border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:22px;display:block}
+.bar{height:14px;background:#eee;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+.check{list-style:none;padding:0}.check li{padding:8px 0 8px 28px;position:relative;line-height:1.5}.check li:before{content:"☐";position:absolute;left:0}
+a{color:#0f766e}
+</style></head>
+<body><div class="wrap">
+<div class="kicker">California • Jan 2–3, 2027 • First weekend under AB 1349</div>
+<h1>Show the full price. Prove you have the ticket.</h1>
+<p>California's speculative-ticket ban (AB 1349) took effect <b>January 1, 2027</b>. From this weekend, a seller in California can't list a ticket they don't possess or aren't authorized to sell. Use this calculator to price honestly — and to see what ghost listings actually cost.</p>
+
+<div class="card">
+<h2 style="margin-top:0">1) All-in pricing calculator</h2>
+<label>Base ticket price: <span id="baseOut">$40</span></label>
+<input type="range" id="base" min="0" max="150" value="40">
+<label>Service fee: <span id="pctOut">3.7%</span></label>
+<input type="range" id="pct" min="0" max="20" step="0.1" value="3.7">
+<label>Fixed fee per ticket: <span id="fixedOut">$1.79</span></label>
+<input type="range" id="fixed" min="0" max="15" step="0.01" value="1.79">
+<label>Payment processing: <span id="procOut">2.9%</span></label>
+<input type="range" id="proc" min="0" max="6" step="0.1" value="2.9">
+<label>How do you show it?</label>
+<select id="mode"><option value="allin">All-in: one price, fees included in the headline</option><option value="drip">Drip: low headline, fees added at checkout</option></select>
+<div class="grid" style="margin-top:16px">
+<div class="stat"><span class="small">Buyer pays</span><b id="total">$0.00</b><span class="pill allin" id="modePill">ALL-IN PRICE</span></div>
+<div class="stat"><span class="small">Fees on top of base</span><b id="fees">$0.00</b><span class="small" id="feePct"></span></div>
+</div>
+<p class="small" id="headline"></p>
+<p><b>Try this:</b> set a $40 ticket with the Eventbrite-style stack above. Drip shows “$40” then $4.44 in fees at checkout. All-in shows <b>$44.44</b> from the first click. <a href="https://www.eventbrite.com/blog/social-study-2026/" target="_blank" rel="noopener">Eventbrite Social Study 2026</a> found 55% of attendees say affordability is “very important” and 48% prefer bundled pricing over itemized costs. Bundled wins trust — and it is how California already requires the advertised price to read.</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">2) Ghost-ticket risk — what AB 1349 changed</h2>
+<label>Share of listings that are speculative / ghost (no ticket in hand): <span id="ghostOut">10%</span></label>
+<input type="range" id="ghost" min="0" max="50" value="10">
+<label>Tickets you plan to sell: <span id="volOut">1,000</span></label>
+<input type="range" id="vol" min="50" max="5000" step="50" value="1000">
+<div class="grid" style="margin-top:16px">
+<div class="stat"><span class="small">Expected failed deliveries</span><b id="fails">100</b></div>
+<div class="stat"><span class="small">Buyer liability at 2× price (AB 1349) + expenses*</span><b id="liab">$8,888</b></div>
+</div>
+<div class="bar" style="margin-top:14px"><i id="ghostBar" style="width:10%"></i></div>
+<p class="small">*Illustrative: failed deliveries × 2× buyer-paid price, before non-refundable expenses and attorney fees. AB 1349 provides civil liability of 2× the contracted price plus non-refundable expenses and attorney fees when a seller fails to supply the ticket. Marketplaces must take reasonable measures to prevent speculative sales.</p>
+<p><b>The organizer move:</b> only list what you can prove. Keep a timestamped proof file for every ticket batch — purchase confirmation, authorization letter from presenter/venue, or inventory export — before the listing goes live.</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">3) Proof-of-possession checklist (do this before you list)</h2>
+<ul class="check">
+<li><b>Possession or authorization:</b> do you hold the ticket, have paid in full with a confirmed right to delivery, or hold written presenter/venue authorization?</li>
+<li><b>Timestamp it:</b> save the confirmation / authorization with date, seller, quantity, and price range.</li>
+<li><b>One ticket, one sale:</b> dedupe inventory so the same seat can't sell twice. Gate scanner must block double-scans.</li>
+<li><b>Marketplace check:</b> if you list on a resale marketplace, confirm it blocks speculative listings — don't rely on “we'll find tickets later.”</li>
+<li><b>All-in headline:</b> headline price = total the buyer must pay. No “+ fees” surprise.</li>
+<li><b>Refund / delivery plan:</b> if you can't deliver, buyer is owed 2× + costs. Have a backup or don't list.</li>
+</ul>
+<p class="small">Sources: California AB 1349 (Chapter 474, Statutes of 2026, approved Sept 27, 2026, effective Jan 1, 2027) — California Legislative Information; Eventbrite Social Study 2026; SorakLive open-source ticketing (virtual waiting room, QR gate check-in, anti-double-scan, promo codes) — github.com/Solusi-Koding/sorak. This tool is educational, not legal advice.</p>
+</div>
+
+<p class="small">Built for organizers. Want free ticketing without the ghost-ticket headache? Sign up at <a href="https://pjrny.com/organizers?utm_source=patronjourney&utm_medium=blog&utm_campaign=2026-12-24-san-jose-organizer">PJRNY.com/organizers</a> for a free event — manage attendees with registration, staff, emails, notifications, image details, scan people in, register at door, all free.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function money(n){return "$"+n.toFixed(2)}
+function calc(){
+ const base=+ $("base").value, pct=+ $("pct").value, fixed=+ $("fixed").value, proc=+ $("proc").value;
+ const svc=base*pct/100+fixed; const sub=base+svc; const pr=sub*proc/100; const total=sub+pr;
+ $("baseOut").textContent=money(base); $("pctOut").textContent=pct.toFixed(1)+"%"; $("fixedOut").textContent=money(fixed); $("procOut").textContent=proc.toFixed(1)+"%";
+ $("total").textContent=money(total); $("fees").textContent=money(total-base); $("feePct").textContent="= "+(base?((total-base)/base*100).toFixed(1):"0")+"% on top of base";
+ const drip=$("mode").value==="drip";
+ $("modePill").textContent=drip?"DRIP PRICE — FEES HIDDEN UNTIL CHECKOUT":"ALL-IN PRICE";
+ $("modePill").className="pill "+(drip?"drip":"allin");
+ $("headline").textContent=drip?`Headline shows ${money(base)} — buyer discovers ${money(total)} at checkout.`:`Headline shows ${money(total)} — what the buyer sees is what they pay.`;
+ const g=+ $("ghost").value, v=+ $("vol").value; const fails=Math.round(v*g/100); const liab=fails*total*2;
+ $("ghostOut").textContent=g+"%"; $("volOut").textContent=v.toLocaleString(); $("fails").textContent=fails.toLocaleString(); $("liab").textContent="$"+Math.round(liab).toLocaleString(); $("ghostBar").style.width=(g*2)+"%";
+}
+["base","pct","fixed","proc","ghost","vol"].forEach(id=>$(id).addEventListener("input",calc)); $("mode").addEventListener("change",calc); calc();
+</script></body></html>
