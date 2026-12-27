@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Houston SB 42 All-In Truth Checker — Jan 9-10, 2027</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}header{padding:28px 20px;background:#7c2d12}h1{margin:0 0 6px;font-size:28px}.sub{color:#fed7aa}main{max-width:980px;margin:0 auto;padding:20px}.card{background:#1e293b;border-radius:14px;padding:18px;margin:14px 0}label{display:flex;justify-content:space-between;margin:14px 0 4px;font-weight:600}input[type=range]{width:100%}.big{font-size:36px;font-weight:800;color:#fbbf24}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.grid{grid-template-columns:1fr}}.ok{color:#4ade80}.warn{color:#fbbf24}input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:white}</style></head>
+<body><header><h1>Houston SB 42 All-In Truth Checker</h1><div class="sub">For Jan 9-10, 2027 events. Texas SB 42 (filed Nov 9, 2026, NOT law yet) + FTC all-in rule (in effect).</div></header>
+<main>
+<div class="card"><p><b>How to use:</b> Set sticker price and fees. See the all-in total SB 42 would require <i>before</i> seat selection, and what you keep on three platforms.</p>
+<label>Base ticket price $ <span id="baseV">30</span></label><input type="range" id="base" min="0" max="150" value="30">
+<label>Service fee $ <span id="svcV">6</span></label><input type="range" id="svc" min="0" max="40" value="6">
+<label>Facility / other mandatory fee $ <span id="facV">2</span></label><input type="range" id="fac" min="0" max="30" value="2">
+<label>Tickets sold <span id="qtyV">200</span></label><input type="range" id="qty" min="10" max="2000" step="10" value="200">
+<label>Coupon / discount $ <span id="cpnV">0</span></label><input type="range" id="cpn" min="0" max="30" value="0">
+<label>Platform</label><select id="plat"><option value="market">Marketplace-style (6.95% + $1.59 / ticket)</option><option value="self">Self-hosted open-source (Eventyay-style, ~2.9% + 30c processing)</option><option value="pjrny">PJRNY.com/organizers - $0 platform fee</option></select>
+<div class="grid"><div><div>All-in price buyer must see FIRST</div><div class="big" id="allin">$38.00</div><div id="break"></div></div><div><div>What you keep (total, after platform cost)</div><div class="big" id="keep">$0</div><div id="keepDetail"></div></div></div>
+<p id="freeze" class="warn"></p></div>
+<div class="card"><h2>SB 42 + FTC compliance check</h2>
+<p><label><input type="checkbox" id="c1" checked> Total price shown in listing, before seat selection</label><br>
+<label><input type="checkbox" id="c2" checked> Fee $ amount shown separately, not more prominent than total</label><br>
+<label><input type="checkbox" id="c3"> Price frozen after selection (only disclosed non-electronic delivery fee may be added)</label><br>
+<label><input type="checkbox" id="c4"> No bot / no speculative listing - you possess or are authorized to sell every ticket listed</label></p>
+<div id="checkResult" class="ok">Checks on price display look SB 42-ready. SB 42 is filed, not law. FTC all-in rule already applies.</div>
+<p><b>Eventbrite Social Study 2026:</b> 55% say affordability is very important, 48% prefer bundled pricing, 68% won't spend over $30 on budget-friendly events. A $30 ticket that reads as $38 at checkout is the drop-off.</p></div>
+<div class="card"><h2>Actionable tips</h2><ol><li>Lead with the all-in number everywhere - listing, social, flyer. Never lead with base.</li><li>Put fee breakdown one line below, smaller than the total.</li><li>Freeze the total after selection in checkout settings. Test it.</li><li>Use a real coupon code, not a fake discount that raises base first.</li><li>If you self-host (Eventyay), you control fee display - you also own compliance.</li></ol><p>CTA: Sign up at <b>PJRNY.com/organizers</b> for a free event - registration, staff, emails, notifications, image details, scan-in at door, register at door, all free.</p><p style="font-size:12px;color:#94a3b8">Sources: Texas Capitol SB 42 history/text (filed 11/09/2026, effective Sept 1, 2027 if passed), FTC all-in pricing rule, Eventbrite Social Study 2026, Eventyay GitHub fossasia/eventyay. Not legal advice.</p></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){const b=+ $('base').value, s=+ $('svc').value, f=+ $('fac').value, q=+ $('qty').value, c=+ $('cpn').value;
+$('baseV').textContent=b;$('svcV').textContent=s;$('facV').textContent=f;$('qtyV').textContent=q;$('cpnV').textContent=c;
+const allin=Math.max(0,b+s+f-c); $('allin').textContent='$'+allin.toFixed(2);
+$('break').textContent='Base $'+b+' + $'+s+' service + $'+f+' facility - $'+c+' coupon = $'+allin.toFixed(2)+' all-in per ticket.';
+let costPer=0, label='';
+if($('plat').value==='market'){costPer=allin*0.0695+1.59; label='Marketplace buyer-fee model.'}
+else if($('plat').value==='self'){costPer=allin*0.029+0.30; label='Self-hosted: ~2.9% + 30c processing only.'}
+else{costPer=0; label='PJRNY: $0 platform fee.'}
+const keep=(allin-costPer)*q; $('keep').textContent='$'+keep.toLocaleString(undefined,{maximumFractionDigits:0});
+$('keepDetail').textContent=label+' Platform cost per ticket approx $'+costPer.toFixed(2)+'. Total gross $'+(allin*q).toLocaleString()+'.';
+$('freeze').textContent='SB 42 freeze test: if you show $'+allin.toFixed(2)+' then raise it after selection, that is the exact violation SB 42 would ban (except disclosed non-electronic delivery).';
+}
+['base','svc','fac','qty','cpn','plat'].forEach(id=>$(id).addEventListener('input',calc));
+['c1','c2','c3','c4'].forEach(id=>$(id).addEventListener('change',()=>{const ok=['c1','c2','c3','c4'].every(x=>$(x).checked); $('checkResult').textContent= ok?'All four checks on - SB 42-ready on price display.':'One or more checks off - fix before you list. SB 42 is filed, not law; FTC rule already applies.'; $('checkResult').className= ok?'ok':'warn';}));
+calc();
+</script></body></html>
