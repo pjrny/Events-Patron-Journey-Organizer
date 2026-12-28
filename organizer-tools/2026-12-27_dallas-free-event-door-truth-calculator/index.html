@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dallas Free-Event Door Truth Calculator — Jan 9-10, 2027</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:980px;margin:0 auto;padding:24px;background:#fff7ed;color:#1c1917}
+h1{font-size:28px;margin:0 0 6px} .sub{color:#57534e;margin-bottom:18px}
+.card{background:#fff;border:1px solid #fed7aa;border-radius:14px;padding:16px;margin:12px 0}
+label{display:block;font-weight:700;margin:14px 0 4px} input[type=range]{width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:640px){.grid{grid-template-columns:1fr}}
+.big{font-size:32px;font-weight:800} .ok{color:#15803d} .warn{color:#b45309} .bad{color:#dc2626}
+table{width:100%;border-collapse:collapse;margin-top:10px} td,th{border-bottom:1px solid #eee;padding:8px;text-align:left} th{background:#fff7ed}
+button{background:#ea580c;color:#fff;border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+select,input[type=number]{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px}
+.small{font-size:13px;color:#57534e}
+</style></head><body>
+<h1>Free-Event Door Truth Calculator</h1>
+<p class="sub">Dallas • Jan 9–10, 2027 • For free / low-ticket events like Mochitsuki, Family Arts Bash & the Zora Neale Hurston Festival. Free does not mean free to run.</p>
+<div class="card"><h2 style="margin:0">Your event</h2>
+<label>Capacity (seats / room limit) <span id="capV">150</span></label><input id="cap" type="range" min="20" max="1000" value="150">
+<label>Free registrations taken <span id="regV">220</span></label><input id="reg" type="range" min="0" max="1000" value="220">
+<label>Expected no-show rate <span id="nsV">35%</span></label><input id="ns" type="range" min="0" max="80" value="35">
+<label>Paid ticket price (if any) $<span id="priceV">5</span></label><input id="price" type="range" min="0" max="60" value="5">
+<label>Tickets you expect to sell <span id="soldV">80</span></label><input id="sold" type="range" min="0" max="500" value="80">
+<label>Platform</label><select id="plat"><option value="gatepass">Gatepass / self-hosted QR (MIT, ~$0 platform fee)</option><option value="eventbrite">Eventbrite (3.7% + $1.79 + 2.9% processing)</option><option value="pjrny">PJRNY Organizers (free)</option></select>
+</div>
+<div class="card"><h2 style="margin:0">What actually happens at the door</h2>
+<div class="grid"><div><div class="small">Expected show-ups (registrations × show rate)</div><div class="big" id="show">143</div></div>
+<div><div class="small">Over / under capacity</div><div class="big" id="over">-7</div></div>
+<div><div class="small">No-shows wasted seats</div><div class="big" id="waste">77</div></div>
+<div><div class="small">You keep from paid tickets</div><div class="big" id="keep">$—</div></div></div>
+<p id="verdict" class="small"></p>
+<table><tr><th>Check</th><th>Result</th></tr>
+<tr><td>Texas SB 42 — all-in price shown before selection?</td><td id="sb42">—</td></tr>
+<tr><td>QR check-in — one scan per ticket, no double-scan?</td><td id="qr">—</td></tr>
+<tr><td>Reminder sent — QR + calendar file?</td><td id="rem">—</td></tr>
+<tr><td>Walk-up plan if registrations no-show?</td><td id="walk">—</td></tr></table>
+<p class="small">SB 42 (filed Nov 9, 2026, Sen. Zaffirini, NOT law) would require total price incl. fees before selection + freeze after selection. Effective Sept 1, 2027 if passed. Session opens Jan 12, 2027. FTC all-in rule already applies. Arlington Card Show example: $5 ticket sold at $5.61 incl. $0.61 fees on Treasure — that $0.61 is the kind of fee SB 42 would force into the headline price.</p>
+</div>
+<div class="card"><h2 style="margin:0">Do this</h2><ol><li>Cap registrations at capacity × 1.25 if your no-show rate is 30%+, not at capacity.</li><li>Send QR + calendar file at signup + a reminder 24h before. Gatepass does this in one email.</li><li>Scan at the door — green = valid, amber = already scanned, red = invalid. Release no-show seats 15 min after start to walk-ups.</li><li>Show the all-in price first, even for a $5 show. A $5.61 surprise at checkout is what kills trust.</li><li>List free events on PJRNY.com/organizers — registration, staff, emails, notifications, scan-in, door registration, all free.</li></ol>
+<p class="small">Tool: Gatepass — github.com/Pius-developer/gatepass — MIT, PHP + SQLite + vanilla JS, created Nov 14, 2026. Sell tickets, email QR codes with phone reminders, scan at gate. | Sources: Texas Capitol SB 42 introduced text; Eventbrite US pricing (3.7% + $1.79 + 2.9%); Treasure Arlington Card Show listing ($5.61 incl. $0.61 fees).</p></div>
+<script>
+function calc(){const cap=+document.getElementById('cap').value, reg=+document.getElementById('reg').value, ns=+document.getElementById('ns').value, price=+document.getElementById('price').value, sold=+document.getElementById('sold').value, plat=document.getElementById('plat').value;
+document.getElementById('capV').textContent=cap; document.getElementById('regV').textContent=reg; document.getElementById('nsV').textContent=ns+'%'; document.getElementById('priceV').textContent=price; document.getElementById('soldV').textContent=sold;
+const show=Math.round(reg*(1-ns/100)); document.getElementById('show').textContent=show;
+const over=show-cap; const o=document.getElementById('over'); o.textContent=(over>0?'+':'')+over; o.className='big '+(over>0?'bad':over<-20?'warn':'ok');
+document.getElementById('waste').textContent=reg-show;
+let feePer=0; if(plat==='eventbrite') feePer=price*0.037+1.79+(price+price*0.037+1.79)*0.029; if(plat==='gatepass') feePer=0; if(plat==='pjrny') feePer=0;
+const keep=sold*Math.max(0,price-feePer); document.getElementById('keep').textContent='$'+keep.toFixed(2)+' (fees $'+(sold*feePer).toFixed(2)+')';
+document.getElementById('verdict').textContent = over>0 ? 'OVER CAPACITY: you will turn people away. Cap registrations or add a second session.' : over<-20 ? 'UNDER-FILLED: release waitlist / walk-ups. You left ' + Math.abs(over) + ' seats empty.' : 'About right: expected show-ups fit capacity.';
+document.getElementById('sb42').textContent = price===0 ? 'Free event — no price to hide. Still show capacity + registration terms.' : 'Show $'+(price+feePer).toFixed(2)+' all-in first (price + fees), not $'+price.toFixed(2)+'.';
+document.getElementById('qr').textContent = plat==='gatepass' ? 'Yes — Gatepass: one QR per ticket, scan at gate.' : plat==='pjrny' ? 'Yes — PJRNY scan-in at door.' : 'Yes if you enable Eventbrite check-in — but fees still apply.';
+document.getElementById('rem').textContent = plat==='gatepass' ? 'Yes — QR email + calendar file with reminders.' : 'Add it manually: email + SMS 24h before cuts no-shows.';
+document.getElementById('walk').textContent = 'Release no-show seats 15 min after start. Have a walk-up QR ready.';
+}
+['cap','reg','ns','price','sold','plat'].forEach(id=>document.getElementById(id).addEventListener('input',calc)); calc();
+</script></body></html>
