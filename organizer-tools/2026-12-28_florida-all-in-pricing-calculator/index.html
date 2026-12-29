@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All-In Pricing Calculator — Florida Organizer Tool — Jan 9-10, 2027</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f172a;color:#f1f5f9}header{padding:28px 20px 10px;max-width:980px;margin:auto}h1{font-size:32px;line-height:1.1;margin:0}h1 span{color:#fbbf24}p.lead{color:#cbd5e1;line-height:1.6}.wrap{max-width:980px;margin:auto;padding:10px 20px 40px;display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.wrap{grid-template-columns:1fr}}.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:18px}label{display:block;font-weight:700;margin:14px 0 6px}input[type=range]{width:100%}input[type=number]{width:100%;padding:10px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:16px}.big{font-size:38px;font-weight:900}.green{color:#4ade80}.amber{color:#fbbf24}.muted{color:#94a3b8;font-size:14px;line-height:1.5}.bar{height:14px;background:#334155;border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#fbbf24}.bar b{display:block;height:100%;background:#4ade80}.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #334155}.row b{font-size:18px}button{background:#fbbf24;border:0;padding:12px 16px;border-radius:12px;font-weight:800;cursor:pointer;width:100%;margin-top:12px}table{width:100%;border-collapse:collapse}th,td{padding:8px;text-align:left;border-bottom:1px solid #334155}code{background:#0f172a;padding:2px 6px;border-radius:6px}</style></head>
+<body><header><p style="color:#fbbf24;font-weight:800;letter-spacing:.12em">PJRNY • ORGANIZER TOOL • JACKSONVILLE, FL • JAN 9–10, 2027</p>
+<h1>All-in pricing: <span>what the buyer sees is what they judge you by.</span></h1>
+<p class="lead">Florida tried to force all-in disclosure with HB 297 / SB 404 (TICKET Act) in 2025 — it died in committee. The old Fla. Stat. § 817.36 $1-over-face rule is narrow, and it mostly bites only when a resale site does NOT post the required guarantees/disclosures. So buyers are left to learn the total at checkout. <b>Eventbrite Social Study 2026:</b> 55% say affordability is “very important,” 48% prefer bundled pricing over itemized costs, and 68% won’t spend more than $30 on budget-friendly events. Move the slider and see why a $30 ticket becomes a $38 ticket in a buyer’s head.</p></header>
+<div class="wrap">
+<div class="card"><h2>1 · Your ticket</h2>
+<label>Base ticket price $<span id="baseV">30</span></label><input id="base" type="range" min="5" max="150" step="1" value="30">
+<label>Service fee % <span id="pctV">12</span>%</label><input id="pct" type="range" min="0" max="30" step="1" value="12">
+<label>Flat fee per ticket $<span id="flatV">3.50</span></label><input id="flat" type="range" min="0" max="15" step="0.5" value="3.5">
+<label>Show mode</label><select id="mode" style="width:100%;padding:10px;border-radius:10px;background:#0f172a;color:#fff"><option value="allin">All-in (one honest price)</option><option value="itemized">Itemized (base + fees at checkout)</option></select>
+<label>Expected paid attendance</label><input id="att" type="number" value="250" min="10" max="10000">
+<button onclick="preset(20)">Try $20 community price</button><button onclick="preset(30)">Try $30 budget ceiling</button><button onclick="preset(49)">Try $49 (Snow White low end)</button>
+<p class="muted">Tool idea: publish ONE price. If you must use a platform fee, fold it into the ticket or name it on the first screen — not at checkout. That is the whole lesson from Florida’s failed TICKET Act fight.</p></div>
+<div class="card"><h2>2 · What the buyer actually pays</h2>
+<div>Buyer total per ticket</div><div class="big green" id="total">$37.10</div>
+<div class="muted" id="breakdown">Base $30.00 + 12% ($3.60) + $3.50 flat = $37.10</div>
+<div class="bar"><i id="feeBar" style="width:19%"></i></div><div class="muted">Fee share of total: <b id="feeShare">19%</b> • Buyer “sticker shock” = total minus base = <b id="shock">$7.10</b></div>
+<div class="row"><span>Gross if you sell out (all-in)</span><b id="gross">$9,275</b></div>
+<div class="row"><span>Fees taken before you (if platform keeps fees)</span><b id="fees">$1,775</b></div>
+<div class="row"><span>What you keep at base price</span><b id="keep">$7,500</b></div>
+<div class="row"><span>Under $30 budget test (68% cap)</span><b id="budget" class="amber">FAIL — $37.10 is over $30</b></div>
+<h3>Your all-in listing copy</h3><p id="copy" style="background:#0f172a;padding:12px;border-radius:12px;line-height:1.6">General admission — $37.10 all-in. No fees at checkout. QR check-in at the door.</p>
+<p class="muted">Try it: set base $26, fee 0%, flat $0 → total $26, passes the $30 test. That is why open-source tools like <b>Chobble Tickets</b> (no per-ticket platform fee, QR check-in) matter — you control the checkout instead of renting it.</p></div>
+<div class="card"><h2>3 · Jacksonville proof — Jan 9–10, 2027</h2><table><tr><th>Event</th><th>Listed price</th><th>All-in lesson</th></tr><tr><td>Foodees Fest</td><td>Free</td><td>Free + registration beats a fee surprise</td></tr><tr><td>Premier Bride Expo</td><td>$12 online / $15 door / $40 VIP</td><td>Door premium punishes late buyers — say it upfront</td></tr><tr><td>Be Bold 5K</td><td>$20 adult / $10 child</td><td>Under $30 = passes budget test</td></tr><tr><td>Snow White Ballet</td><td>$48.75–$102.85</td><td>Publish range, not “from $49 + fees”</td></tr><tr><td>Jax Symphony</td><td>$39–$111</td><td>Same — range on first screen</td></tr></table><p class="muted">Sources: official event / ticketing pages checked Dec 28, 2026. Prices can change — re-check before you publish.</p></div>
+<div class="card"><h2>4 · Do this this week</h2><ol style="line-height:1.7"><li>Publish one all-in price everywhere — site, Eventbrite, Instagram bio, flyer.</li><li>If a marketplace adds fees, show the <b>total</b> in your own post: “$37.10 all-in on our site.”</li><li>Offer one under-$30 tier. 68% won’t go above $30 for budget-friendly events.</li><li>Use a QR check-in you control (Chobble Tickets / Revel / Hi.Events) so a scanned ticket can’t be resold twice.</li><li>Put refund + resale disclosure on the ticket page — Florida § 817.36 rewards marketplaces that post guarantees/disclosures, and buyers trust it.</li></ol><p>Free organizer home: <b>PJRNY.com/organizers</b> — manage attendees with registration, staff, emails, notifications, image details, scan people in, register at door, all free.</p></div>
+</div><script>
+const $=id=>document.getElementById(id);
+function calc(){const b=+ $('base').value,p=+ $('pct').value,f=+ $('flat').value,a=+ $('att').value||0;
+$('baseV').textContent=b;$('pctV').textContent=p;$('flatV').textContent=f.toFixed(2);
+const fee=b*p/100+f,total=b+fee;const share=Math.round(fee/total*100);
+$('total').textContent='$'+total.toFixed(2);$('breakdown').textContent=`Base $${b.toFixed(2)} + ${p}% ($${(b*p/100).toFixed(2)}) + $${f.toFixed(2)} flat = $${total.toFixed(2)}`;
+$('feeBar').style.width=share+'%';$('feeShare').textContent=share+'%';$('shock').textContent='$'+fee.toFixed(2);
+$('gross').textContent='$'+(total*a).toLocaleString(undefined,{maximumFractionDigits:0});$('fees').textContent='$'+(fee*a).toLocaleString(undefined,{maximumFractionDigits:0});$('keep').textContent='$'+(b*a).toLocaleString(undefined,{maximumFractionDigits:0});
+$('budget').textContent=total<=30?`PASS — $${total.toFixed(2)} is at/under $30`:`FAIL — $${total.toFixed(2)} is over $30`;
+$('budget').style.color=total<=30?'#4ade80':'#fbbf24';
+$('copy').textContent=`General admission — $${total.toFixed(2)} all-in. No fees at checkout. QR check-in at the door.`;
+}function preset(v){$('base').value=v;calc();}
+['base','pct','flat','att','mode'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script></body></html>
