@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>California First Full Weekend — All-In + Ghost-Ticket Calculator | Jan 9-10, 2027</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f6f1e7;color:#1a1a1a;margin:0;padding:24px}
+.wrap{max-width:920px;margin:0 auto;background:#fff;border:2px solid #111;border-radius:16px;padding:28px;box-shadow:6px 6px 0 #111}
+h1{font-size:30px;line-height:1.1;margin:0 0 8px}.sub{color:#555;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid #ddd;border-radius:12px;padding:16px;background:#fffdf6}
+label{font-weight:700;display:block;margin:12px 0 4px}input[type=range]{width:100%}output{font-weight:800}
+.big{font-size:34px;font-weight:900}.pill{display:inline-block;background:#111;color:#fff;padding:4px 10px;border-radius:999px;font-size:12px}
+.ok{color:#0a7a3a;font-weight:800}.bad{color:#b00020;font-weight:800}
+table{width:100%;border-collapse:collapse;margin-top:12px}td,th{border-bottom:1px solid #eee;padding:8px;text-align:left}th{background:#f6f1e7}
+.note{font-size:13px;color:#555}ul{line-height:1.6}
+</style></head><body><div class="wrap">
+<span class="pill">CALIFORNIA • JAN 9–10, 2027 • FIRST FULL WEEKEND: SB 478 + AB 1349</span>
+<h1>All-In Price + Ghost-Ticket Risk Calculator</h1>
+<p class="sub">California already required all-in pricing under SB 478 (since July 1, 2024). On Jan 1, 2027, AB 1349 added the ghost-ticket ban: no listing a ticket you do not possess or are not authorized to sell. Jan 9–10 is the first full weekend where both apply together. Build one price, prove you hold the inventory.</p>
+<div class="grid">
+<div class="card">
+<h2>Your offer</h2>
+<label>Base ticket price $<output id="baseOut">40</output></label><input id="base" type="range" min="0" max="200" value="40">
+<label>Service fee % <output id="pctOut">3.7%</output></label><input id="pct" type="range" min="0" max="20" step="0.1" value="3.7">
+<label>Fixed fee per ticket $<output id="fixedOut">1.79</output></label><input id="fixed" type="range" min="0" max="20" step="0.01" value="1.79">
+<label>Facility / other mandatory fee $<output id="facOut">5.00</output></label><input id="fac" type="range" min="0" max="50" step="0.5" value="5">
+<label>Tickets you actually hold <output id="holdOut">200</output></label><input id="hold" type="range" min="0" max="2000" step="10" value="200">
+<label>Tickets you plan to list <output id="listOut">200</output></label><input id="list" type="range" min="0" max="2000" step="10" value="200">
+<label>Share of marketplace listings that are speculative <output id="ghostOut">10%</output></label><input id="ghost" type="range" min="0" max="50" value="10">
+</div>
+<div class="card">
+<h2>What the buyer sees</h2>
+<div>All-in price (show this FIRST, bigger than any other price)</div>
+<div class="big" id="allin">$0.00</div>
+<div>Fee share: <b id="share">–</b> • Under $30 budget test: <b id="budget">–</b></div>
+<table><tr><th>Line</th><th>Amount</th></tr>
+<tr><td>Base</td><td id="rBase"></td></tr><tr><td>Service fee</td><td id="rFee"></td></tr><tr><td>Fixed fee</td><td id="rFixed"></td></tr><tr><td>Facility / other</td><td id="rFac"></td></tr><tr><td><b>Buyer total (1 ticket)</b></td><td><b id="rTotal"></b></td></tr><tr><td>Gross if all held tickets sell</td><td id="rGross"></td></tr></table>
+</div></div>
+<div class="card" style="margin-top:16px">
+<h2>Ghost-ticket check</h2>
+<p id="ghostMsg"></p>
+<p><b>AB 1349 exposure if you list tickets you do not hold:</b> buyer can seek <b>2× the ticket price</b> + nonrefundable travel + attorney fees / court costs. Example on your all-in price: <b id="exposure"></b></p>
+<p class="note">This is a planning illustration, not legal advice. Possession = you hold it, constructively possess it, or have presenter authorization at listing.</p>
+</div>
+<div class="card" style="margin-top:16px">
+<h2>Publish checklist — do all 5 before you list</h2>
+<ul>
+<li><input type="checkbox"> One all-in total shown first, before seat selection, and frozen after selection</li>
+<li><input type="checkbox"> No fee appears only at checkout (SB 478)</li>
+<li><input type="checkbox"> Listed quantity ≤ held / authorized quantity (AB 1349)</li>
+<li><input type="checkbox"> Resale listings clearly labeled as resale, priced differently from presenter tickets where applicable</li>
+<li><input type="checkbox"> QR check-in with anti-double-scan + scan log (Event Schedule / SorakLive / Hi.Events pattern)</li>
+</ul>
+<p><b>Tool of the week: Event Schedule</b> — open-source, PHP / Laravel 11, public calendar + ticketing + QR check-in, promo codes, passes, gift cards, reserved seating. Self-host = every feature unlocked. Repo: github.com/eventschedule/eventschedule</p>
+<p><b>Why it matters:</b> Eventbrite Social Study 2026 (4,051 people 18–35, US/UK, July 2025): 55% say affordability is “very important,” 48% prefer bundled pricing. A single all-in number is both the law in California and what buyers prefer.</p>
+<p><b>CTA:</b> Sign up at PJRNY.com/organizers for a free event — manage attendees with registration, staff, emails, notifications, image details, scan people in, register at door, all free.</p>
+<p class="note">Sources: California AB 1349 (Chapter 474, Statutes of 2026, approved Sept 27, 2026, effective Jan 1, 2027) — leginfo.legislature.ca.gov; SB 478 all-in pricing (effective July 1, 2024); Eventbrite Social Study 2026.</p>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+function fmt(n){return '$'+n.toFixed(2)}
+function calc(){
+ const base=+$('base').value, pct=+$('pct').value, fixed=+$('fixed').value, fac=+$('fac').value, hold=+$('hold').value, list=+$('list').value, ghost=+$('ghost').value;
+ $('baseOut').textContent=base.toFixed(0); $('pctOut').textContent=pct.toFixed(1)+'%'; $('fixedOut').textContent=fixed.toFixed(2); $('facOut').textContent=fac.toFixed(2); $('holdOut').textContent=hold; $('listOut').textContent=list; $('ghostOut').textContent=ghost+'%';
+ const fee=base*pct/100, allin=base+fee+fixed+fac;
+ $('allin').textContent=fmt(allin); $('share').textContent=((allin-base)/allin*100).toFixed(1)+'% fees';
+ $('budget').textContent=allin<=30?'PASS — under $30':'OVER — over $30 sweet spot'; $('budget').className=allin<=30?'ok':'bad';
+ $('rBase').textContent=fmt(base); $('rFee').textContent=fmt(fee); $('rFixed').textContent=fmt(fixed); $('rFac').textContent=fmt(fac); $('rTotal').textContent=fmt(allin); $('rGross').textContent=fmt(allin*hold);
+ const over=list-hold;
+ $('ghostMsg').innerHTML = over>0 ? `<span class="bad">OVER-LISTED by ${over} tickets.</span> Do not list them. Under AB 1349, listing without possession / authorization is the violation — not just failing to deliver.` : `<span class="ok">LISTING = HELD (${list} ≤ ${hold}).</span> You can prove possession / authorization for everything you list.`;
+ $('exposure').textContent=fmt(allin*2)+' per undelivered ticket + travel + fees';
+}
+['base','pct','fixed','fac','hold','list','ghost'].forEach(id=>$(id).addEventListener('input',calc)); calc();
+</script></body></html>
