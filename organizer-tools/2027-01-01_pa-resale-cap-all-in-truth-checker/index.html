@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PA Resale Cap + All-In Truth Checker — Jan 16-17, 2027</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:#0f172a;color:#f1f5f9}
+.wrap{max-width:920px;margin:0 auto;padding:24px}
+.card{background:#1e293b;border-radius:16px;padding:20px;margin:14px 0;border:1px solid #334155}
+h1{font-size:28px;line-height:1.15} h2{margin-top:0} label{display:block;margin:14px 0 6px;font-weight:700}
+input[type=range]{width:100%} .big{font-size:32px;font-weight:800} .pill{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:800;font-size:13px}
+.ok{background:#14532d;color:#bbf7d0}.bad{background:#7f1d1d;color:#fecaca}.warn{background:#713f12;color:#fde68a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px} @media(max-width:640px){.grid{grid-template-columns:1fr}}
+a{color:#93c5fd} small{color:#cbd5e1} input[type=number]{width:100%;padding:10px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:16px}
+button{background:#f59e0b;color:#111827;border:0;padding:12px 16px;border-radius:12px;font-weight:800;cursor:pointer}
+</style></head>
+<body><div class="wrap">
+<h1>Pennsylvania Resale Cap + All-In Truth Checker</h1>
+<p>For Philadelphia organizers • Target weekend Sat–Sun Jan 16–17, 2027 • PA has <b>no all-in pricing statute</b> — but 7 eastern PA DAs are suing Vivid Seats over drip pricing under the Unfair Trade Practices law, and the FTC all-in rule still applies.</p>
+<div class="card"><h2>1. Your ticket</h2>
+<label>Face value $ <span id="faceV">25</span></label><input id="face" type="range" min="5" max="200" value="25">
+<label>What buyer actually pays at checkout $ <span id="payV">38</span></label><input id="pay" type="range" min="5" max="300" value="38">
+<label>Resale price you / a reseller would list $ <span id="resaleV">32</span></label><input id="resale" type="range" min="5" max="300" value="32">
+<div class="grid"><div><div class="big" id="allin">$38.00 all-in</div><small>Buyer total vs. face. Drip = <b id="drip">$13.00</b> hidden until checkout.</small></div>
+<div><div class="big" id="cap">$31.25 max legal in-person resale</div><small>PA: greater of 25% over face OR $5 over face + taxes. Online resellers with PA presence + refund guarantee are exempt — that loophole is why the DA suit matters.</small></div></div>
+<p><span id="capPill" class="pill ok">RESALE OK</span> <span id="dripPill" class="pill bad">DRIP PRICING RISK</span></p>
+<p id="explain"></p></div>
+<div class="card"><h2>2. Publish checklist — copy this</h2>
+<ul>
+<li>Show <b>total price first</b>, before selection. No fees revealed on screen 7.</li>
+<li>Print face price + max premium on the ticket itself (4 P.S. §§ 201–215).</li>
+<li>Never list a ticket you do not possess or have a written contract to obtain — PA HB 1658 proposed banning speculative tickets outright.</li>
+<li>No bots. No countdown pressure + hidden $2.50 transfer fee for a transfer you do not perform — both cited in the Vivid Seats complaint.</li>
+<li>If you use a reseller, require a refund guarantee and PA presence in writing.</li>
+</ul>
+<label>Tickets you expect to sell <span id="nV">100</span></label><input id="n" type="range" min="10" max="2000" value="100">
+<p>At <b id="feePer">$13</b> drip per ticket × <span id="n2">100</span> = <b id="exposure">$1,300</b> in buyer surprise. That is the number DAs put in complaints.</p></div>
+<div class="card"><h2>3. Tool of the week — Nexo Events</h2>
+<p><b>Nexo Events</b> — open-source, self-hosted Eventbrite / Luma alternative (created July 20, 2026). Create event, share page, attendee registers with just an email, gets QR ticket. You scan at door from your phone. Self-hosted, cookieless, no per-ticket fees.</p>
+<p>Repo: <a href="https://github.com/nexo-tools/nexo-events">github.com/nexo-tools/nexo-events</a></p>
+<p><b>Tips:</b> (1) Put the all-in total in the Nexo title + first line. (2) Use one QR per email — no duplicate scans. (3) Export the attendee list before doors. (4) For free events, still issue QRs so you can count no-shows.</p>
+<p><small>Sources: Bucks County DA announcement (7 DAs, Monroe County lead, filed May 2025, expanded Aug 24 / Sept 9, 2026); Eventbrite Social Study 2026 (55% affordability very important, 48% prefer bundled); PA 4 P.S. §§ 201–215. Not legal advice — confirm with counsel.</small></p>
+<p><b>CTA:</b> Sign up at <a href="https://www.pjrny.com/organizers?utm_source=patronjourney&utm_medium=organizer_post&utm_campaign=2027-01-01_philadelphia">PJRNY.com/organizers</a> for a free event — registration, staff, emails, notifications, image details, scan-in at door, register-at-door, all free.</p></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function upd(){
+ const f=+ $('face').value, p=+ $('pay').value, r=+ $('resale').value, n=+ $('n').value;
+ $('faceV').textContent=f; $('payV').textContent=p; $('resaleV').textContent=r; $('nV').textContent=n; $('n2').textContent=n;
+ const drip=p-f; $('drip').textContent='$'+drip.toFixed(2); $('allin').textContent='$'+p.toFixed(2)+' all-in';
+ const cap=Math.max(f*1.25, f+5); $('cap').textContent='$'+cap.toFixed(2)+' max legal in-person resale';
+ $('capPill').textContent = r<=cap ? 'RESALE OK — under PA in-person cap' : 'OVER PA CAP — in-person resale would break 25% / $5 rule';
+ $('capPill').className='pill '+(r<=cap?'ok':'bad');
+ $('dripPill').textContent = drip<=0 ? 'NO DRIP — total shown upfront' : 'DRIP PRICING RISK — $'+drip.toFixed(2)+' appears late';
+ $('dripPill').className='pill '+(drip<=0?'ok':'bad');
+ $('feePer').textContent='$'+drip.toFixed(2); $('exposure').textContent='$'+(drip*n).toLocaleString();
+ $('explain').textContent = 'On a $'+f+' face ticket, PA in-person resale may not exceed $'+cap.toFixed(2)+'. Your listed resale $'+r+' is '+(r<=cap?'within':'OVER')+' that cap. Buyer surprise is $'+drip.toFixed(2)+'.';
+}
+['face','pay','resale','n'].forEach(id=>$(id).addEventListener('input',upd)); upd();
+</script></body></html>
